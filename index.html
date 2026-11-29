@@ -4,15 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PKBM Tjiliwoeng</title>
+  <meta name="description" content="PKBM Tjiliwoeng, pendidikan kesetaraan Paket A, B, dan C di Tebet, Jakarta Selatan. Pendaftaran dibuka sepanjang tahun." />
+  <meta property="og:title" content="PKBM Tjiliwoeng" />
+  <meta property="og:description" content="Pendidikan kesetaraan Paket A, B, C setara SD, SMP, SMA." />
+  <meta property="og:image" content="pkbm-Photoroom.png" />
+  <link rel="icon" href="pkbm-Photoroom.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --green-dark: #0d3b66;
-      --green-mid: #1d6fb8;
-      --green-light: #4a90d9;
+      --blue-dark: #0d3b66;
+      --blue-mid: #1d6fb8;
+      --blue-light: #4a90d9;
       --gold: #2e86de;
       --gold-light: #a9cef4;
       --cream: #ffffff;
@@ -56,7 +61,7 @@
     }
     .nav-links a:hover { color: var(--gold-light); background: rgba(255,255,255,0.08); }
     .nav-cta {
-      background: var(--gold); color: var(--green-dark) !important;
+      background: var(--gold); color: var(--blue-dark) !important;
       font-weight: 600 !important; padding: 8px 18px !important;
     }
     .nav-cta:hover { background: var(--gold-light) !important; }
@@ -107,7 +112,7 @@
     }
     .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn-primary {
-      background: var(--gold); color: var(--green-dark);
+      background: var(--gold); color: var(--blue-dark);
       font-weight: 600; font-size: 15px;
       padding: 12px 24px; border-radius: var(--radius);
       text-decoration: none; transition: all 0.2s;
@@ -143,7 +148,7 @@
     .section-inner { max-width: 900px; margin: 0 auto; }
     .section-label {
       font-size: 12px; font-weight: 600; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--green-mid);
+      text-transform: uppercase; color: var(--blue-mid);
       margin-bottom: 0.5rem;
     }
     .section-title {
@@ -163,13 +168,13 @@
     .profil-text p { color: var(--text-mid); font-size: 15px; line-height: 1.8; margin-bottom: 1rem; }
     .visi-misi { margin-top: 1.5rem; }
     .vm-item {
-      border-left: 3px solid var(--green-mid);
+      border-left: 3px solid var(--blue-mid);
       padding: 1rem 1rem 1rem 1.2rem;
       margin-bottom: 1rem;
       background: var(--cream);
       border-radius: 0 var(--radius) var(--radius) 0;
     }
-    .vm-item h4 { font-weight: 600; color: var(--green-dark); margin-bottom: 8px; font-size: 14px; }
+    .vm-item h4 { font-weight: 600; color: var(--blue-dark); margin-bottom: 8px; font-size: 14px; }
     .vm-item ul { padding-left: 1.2rem; }
     .vm-item li { color: var(--text-mid); font-size: 14px; line-height: 1.6; margin-bottom: 6px; }
 
@@ -198,7 +203,7 @@
     .program-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
     .prog-icon {
       width: 48px; height: 48px;
-      background: var(--green-dark); color: var(--gold-light);
+      background: var(--blue-dark); color: var(--gold-light);
       border-radius: 12px; display: flex; align-items: center; justify-content: center;
       font-size: 22px; margin-bottom: 1rem;
     }
@@ -206,7 +211,7 @@
     .program-card p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
     .prog-tag {
       display: inline-block; margin-top: 1rem;
-      background: #e8f1fb; color: var(--green-mid);
+      background: #e8f1fb; color: var(--blue-mid);
       font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px;
     }
 
@@ -253,14 +258,14 @@
     }
     .ppdb-info h3 {
       font-family: 'Fraunces', serif; font-size: 1.4rem;
-      color: var(--green-dark); margin-bottom: 1rem;
+      color: var(--blue-dark); margin-bottom: 1rem;
     }
     .ppdb-step {
       display: flex; gap: 12px; align-items: flex-start; margin-bottom: 1.2rem;
     }
     .step-num {
       min-width: 28px; height: 28px;
-      background: var(--green-mid); color: var(--white);
+      background: var(--blue-mid); color: var(--white);
       border-radius: 50%; display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 700; margin-top: 2px;
     }
@@ -296,28 +301,28 @@
     }
     .form-group input:focus,
     .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--green-mid); }
+    .form-group textarea:focus { border-color: var(--blue-mid); }
     .form-group textarea { resize: vertical; min-height: 80px; }
     .form-submit {
       width: 100%;
-      background: var(--green-dark); color: var(--white);
+      background: var(--blue-dark); color: var(--white);
       font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
       padding: 13px; border-radius: var(--radius);
       border: none; cursor: pointer; transition: all 0.2s;
       margin-top: 0.5rem;
     }
-    .form-submit:hover { background: var(--green-mid); transform: translateY(-1px); }
+    .form-submit:hover { background: var(--blue-mid); transform: translateY(-1px); }
 
     .info-penting {
       margin-top: 1.5rem; padding: 1rem 1.2rem;
       background: #e8f1fb; border-radius: var(--radius);
-      border-left: 3px solid var(--green-mid);
+      border-left: 3px solid var(--blue-mid);
     }
-    .info-penting .t { font-size: 13px; color: var(--green-dark); font-weight: 600; margin-bottom: 4px; }
+    .info-penting .t { font-size: 13px; color: var(--blue-dark); font-weight: 600; margin-bottom: 4px; }
     .info-penting .b { font-size: 13px; color: var(--text-mid); }
 
     /* ── KONTAK ── */
-    #kontak { background: var(--green-dark); }
+    #kontak { background: var(--blue-dark); }
     #kontak .section-label { color: var(--gold-light); }
     #kontak .section-title { color: var(--white); }
     #kontak .section-desc { color: rgba(255,255,255,0.7); }
@@ -351,12 +356,12 @@
     /* ── PENGUMUMAN ── */
     #pengumuman { background: var(--cream); }
     .pengumuman-list { display:flex; flex-direction:column; gap:1rem; }
-    .pengumuman-card { background:var(--white); border-radius:var(--radius-lg); padding:1.5rem 1.8rem; border:1px solid var(--cream-dark); border-left:4px solid var(--green-mid); transition:all 0.2s; }
+    .pengumuman-card { background:var(--white); border-radius:var(--radius-lg); padding:1.5rem 1.8rem; border:1px solid var(--cream-dark); border-left:4px solid var(--blue-mid); transition:all 0.2s; }
     .pengumuman-card:hover { box-shadow:0 4px 20px rgba(0,0,0,0.07); }
     .pengumuman-card.penting { border-left-color: var(--gold); }
     .p-top { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:0.5rem; }
     .p-title-wrap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-    .p-badge { display:inline-block; background:#e8f1fb; color:var(--green-mid); font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; text-transform:uppercase; }
+    .p-badge { display:inline-block; background:#e8f1fb; color:var(--blue-mid); font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; text-transform:uppercase; }
     .p-title { font-size:17px; font-weight:600; color:var(--text-dark); }
     .p-date { font-size:12px; color:var(--text-light); white-space:nowrap; }
     .p-body { color:var(--text-mid); font-size:14px; line-height:1.7; }
@@ -420,7 +425,35 @@
       .form-row { grid-template-columns: 1fr; }
       .galeri-grid { grid-template-columns: 1fr 1fr; }
       nav { padding: 0 1rem; }
-      .nav-links { display: none; }
+    }
+
+    /* scroll tidak tertutup navbar */
+    section { scroll-margin-top: 64px; }
+    .nav-logo img { height: 48px; width: auto; }
+    .nav-toggle { display: none; background: none; border: 0; cursor: pointer; color: var(--white); font-size: 28px; line-height: 1; padding: 4px 8px; }
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; background: rgba(13,59,102,0.98); padding: 0.5rem 1rem 1rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 14px; }
+      .nav-cta { text-align: center; margin-top: 6px; }
+    }
+    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 998; background: #25d366; color: #fff; text-decoration: none; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    .wa-float:hover { transform: scale(1.06); }
+    .lightbox img { touch-action: pan-y; }
+
+    /* parallax hero: lingkaran dekoratif bergerak lebih lambat dari scroll */
+    #beranda::before { transform: translate3d(0, calc(var(--py, 0) * 0.25px), 0); will-change: transform; }
+    #beranda::after  { transform: translate3d(0, calc(var(--py, 0) * -0.15px), 0); will-change: transform; }
+    .hero-inner { transform: translate3d(0, calc(var(--py, 0) * 0.06px), 0); }
+
+    /* pinned: cara pendaftaran menempel saat form di-scroll */
+    .ppdb-info { position: sticky; top: 88px; align-self: start; }
+    @media (max-width: 768px) { .ppdb-info { position: static; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #beranda::before, #beranda::after, .hero-inner { transform: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -429,10 +462,11 @@
 <!-- NAVBAR -->
 <nav>
   <a href="#beranda" class="nav-logo">
-    <img src="pkbm-Photoroom.png" alt="Logo PKBM" style="height: 60px; width: auto; margin-right: 50px;">
+    <img src="pkbm-Photoroom.png" alt="Logo PKBM Tjiliwoeng">
     <span>PKBM Tjiliwoeng</span>
   </a>
-  <ul class="nav-links">
+  <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#beranda">Beranda</a></li>
     <li><a href="#pengumuman">Pengumuman</a></li>
     <li><a href="#profil">Profil</a></li>
@@ -442,6 +476,8 @@
     <li><a href="#pendaftaran" class="nav-cta">Daftar Sekarang</a></li>
   </ul>
 </nav>
+
+<a class="wa-float" href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
 
 <!-- HERO -->
 <section id="beranda">
@@ -465,7 +501,7 @@
         <div class="stat-label">Peserta Didik Aktif</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num">19</div>
+        <div class="stat-num" id="tahunPengalaman">19</div>
         <div class="stat-label">Tahun Pengalaman</div>
       </div>
       <div class="stat-card">
@@ -599,31 +635,31 @@
 
       <!-- BELAJAR -->
       <div class="galeri-item" onclick="openLightbox('belajar', 0)">
-        <img src="belajar1.jpeg" alt="Kegiatan Belajar">
+        <img src="belajar1.jpeg" alt="Kegiatan Belajar" loading="lazy">
         <div class="galeri-overlay"><span>Kegiatan Belajar</span></div>
       </div>
 
       <!-- KETERAMPILAN -->
       <div class="galeri-item" onclick="openLightbox('keterampilan', 0)">
-        <img src="kegiatan1.jpeg" alt="Keterampilan">
+        <img src="kegiatan1.jpeg" alt="Keterampilan" loading="lazy">
         <div class="galeri-overlay"><span>Keterampilan</span></div>
       </div>
 
       <!-- AKTIVITAS -->
       <div class="galeri-item" onclick="openLightbox('aktivitas', 0)">
-        <img src="kegiatan3.jpeg" alt="Aktivitas">
+        <img src="kegiatan3.jpeg" alt="Aktivitas" loading="lazy">
         <div class="galeri-overlay"><span>Aktivitas</span></div>
       </div>
 
       <!-- WISUDA -->
       <div class="galeri-item" onclick="openLightbox('wisuda', 0)">
-        <img src="graduation1.jpeg" alt="Wisuda">
+        <img src="graduation1.jpeg" alt="Wisuda" loading="lazy">
         <div class="galeri-overlay"><span>Wisuda</span></div>
       </div>
 
       <!-- KOMPUTER -->
       <div class="galeri-item" onclick="openLightbox('komputer', 0)">
-        <img src="lab-komputer.jpeg" alt="Lab Komputer">
+        <img src="lab-komputer.jpeg" alt="Lab Komputer" loading="lazy">
         <div class="galeri-overlay"><span>Lab Komputer</span></div>
       </div>
 
@@ -762,7 +798,7 @@
           <div class="kontak-icon">📘</div>
           <div>
             <h4>Media Sosial</h4>
-            <p><a href="#">homeschooling_tjiliwoeng</a> (Instagram)</p>
+            <p><a href="https://www.instagram.com/homeschooling_tjiliwoeng/" target="_blank" rel="noopener">@homeschooling_tjiliwoeng</a> (Instagram)</p>
           </div>
         </div>
       </div>
@@ -779,15 +815,15 @@
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 <span>PKBM Tjiliwoeng</span>. Hak cipta dilindungi. Dibuat dengan ❤️ untuk pendidikan Indonesia.</p>
+  <p>© <span id="tahunSekarang">2026</span> <span>PKBM Tjiliwoeng</span>. Hak cipta dilindungi. Dibuat dengan ❤️ untuk pendidikan Indonesia.</p>
 </footer>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="if (event.target === this) closeLightbox()">
   <span class="close-lightbox" onclick="closeLightbox()">✕</span>
   <img id="lightbox-img" src="" alt="">
-  <button class="lightbox-btn prev" onclick="changeSlide(-1)">❮</button>
-  <button class="lightbox-btn next" onclick="changeSlide(1)">❯</button>
+  <button class="lightbox-btn prev" onclick="changeSlide(-1)" aria-label="Foto sebelumnya">❮</button>
+  <button class="lightbox-btn next" onclick="changeSlide(1)" aria-label="Foto berikutnya">❯</button>
   <div class="lightbox-counter" id="lightbox-counter"></div>
 </div>
 
@@ -796,6 +832,12 @@
    FORM PENDAFTARAN
 ========================= */
 const NOMOR_WA_PKBM = '6282249001909';
+
+function formatWA(n) {
+  n = n.replace(/\D/g, '');
+  if (n.startsWith('0')) n = '62' + n.slice(1);
+  return n;
+}
 
 function submitForm() {
   const nama = document.getElementById('nama').value.trim();
@@ -810,6 +852,11 @@ function submitForm() {
     alert('Mohon isi data wajib!');
     return;
   }
+  const waBersih = formatWA(wa);
+  if (!/^62\d{8,13}$/.test(waBersih)) {
+    alert('Nomor WhatsApp tidak valid. Contoh: 08123456789');
+    return;
+  }
 
   const pesan =
 `PENDAFTARAN PKBM
@@ -818,7 +865,7 @@ Nama: ${nama}
 Tanggal Lahir: ${tgl}
 Jenis Kelamin: ${jk}
 Program: ${program}
-WhatsApp: ${wa}
+WhatsApp: ${waBersih}
 Pendidikan Terakhir: ${pendidikan}
 Alamat: ${alamat}`;
 
@@ -849,6 +896,9 @@ function showSlide() {
   document.getElementById("lightbox-img").src = currentGallery[currentIndex];
   document.getElementById("lightbox-counter").textContent =
     (currentIndex + 1) + " / " + currentGallery.length;
+  const multi = currentGallery.length > 1;
+  document.querySelector('.lightbox-btn.prev').style.display = multi ? '' : 'none';
+  document.querySelector('.lightbox-btn.next').style.display = multi ? '' : 'none';
 }
 
 function openLightbox(galleryName, index) {
@@ -885,6 +935,9 @@ document.addEventListener("keydown", function (e) {
 // { id: 1, judul: 'Judul', isi: 'Isi pengumuman...', kategori: 'Penting', tanggal: '28 Oktober 2026' }
 const DAFTAR_PENGUMUMAN = [];
 
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 function renderPengumuman() {
   const list = document.getElementById('pengumuman-list');
   if (!list) return;
@@ -896,16 +949,59 @@ function renderPengumuman() {
     <div class="pengumuman-card ${p.kategori === 'Penting' ? 'penting' : ''}">
       <div class="p-top">
         <div class="p-title-wrap">
-          <span class="p-badge">${p.kategori || 'Umum'}</span>
-          <span class="p-title">${p.judul}</span>
+          <span class="p-badge">${esc(p.kategori || 'Umum')}</span>
+          <span class="p-title">${esc(p.judul)}</span>
         </div>
-        <span class="p-date">📅 ${p.tanggal || ''}</span>
+        <span class="p-date">📅 ${esc(p.tanggal || '')}</span>
       </div>
-      <p class="p-body">${p.isi}</p>
+      <p class="p-body">${esc(p.isi)}</p>
     </div>
   `).join('');
 }
 renderPengumuman();
+
+/* menu hamburger */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.textContent = open ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  navToggle.textContent = '☰';
+}));
+
+/* parallax hero */
+(function () {
+  const hero = document.getElementById('beranda');
+  if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let ticking = false;
+  function update() {
+    const y = window.scrollY;
+    if (y < hero.offsetHeight + 100) hero.style.setProperty('--py', y);
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+})();
+
+/* tahun otomatis */
+document.getElementById('tahunPengalaman').textContent = new Date().getFullYear() - 2007;
+document.getElementById('tahunSekarang').textContent = new Date().getFullYear();
+
+/* swipe lightbox */
+let touchX = null;
+const lb = document.getElementById('lightbox');
+lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+  touchX = null;
+});
 </script>
 </body>
 </html>
