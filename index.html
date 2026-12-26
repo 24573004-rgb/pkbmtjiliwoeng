@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PKBM Tjiliwoeng</title>
+  <title>PKBM Tjiliwoeng | Paket A, B, C di Tebet, Jakarta Selatan</title>
   <meta name="description" content="PKBM Tjiliwoeng, pendidikan kesetaraan Paket A, B, dan C di Tebet, Jakarta Selatan. Pendaftaran dibuka sepanjang tahun." />
-  <meta property="og:title" content="PKBM Tjiliwoeng" />
+  <meta property="og:title" content="PKBM Tjiliwoeng | Paket A, B, C di Tebet, Jakarta Selatan" />
+  <meta property="og:site_name" content="PKBM Tjiliwoeng" />
+  <meta property="og:url" content="https://pkbmtjiliwoeng.vercel.app/" />
   <meta property="og:description" content="Pendidikan kesetaraan Paket A, B, C setara SD, SMP, SMA." />
   <meta property="og:image" content="pkbm-Photoroom.png" />
   <link rel="icon" href="pkbm-Photoroom.png" />
+  <link rel="canonical" href="https://pkbmtjiliwoeng.vercel.app/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PKBM Tjiliwoeng","alternateName":["Homeschooling PKBM Tjiliwoeng"],"url":"https://pkbmtjiliwoeng.vercel.app/"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
@@ -455,6 +459,106 @@
       #beranda::before, #beranda::after, .hero-inner { transform: none !important; }
       html { scroll-behavior: auto; }
     }
+
+    /* menu lebih rapat karena item bertambah */
+    .nav-links a { padding: 8px 10px; }
+    .nav-cta { padding: 8px 16px !important; }
+
+    /* ── BIAYA ── */
+    #biaya { background: var(--white); }
+    .biaya-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .biaya-card { background: var(--cream); border: 1px solid var(--cream-dark); border-radius: var(--radius-lg); padding: 1.8rem; display: flex; flex-direction: column; }
+    .biaya-card h3 { font-size: 18px; font-weight: 600; color: var(--blue-dark); }
+    .biaya-card .sub { font-size: 13px; color: var(--text-light); margin-bottom: 1rem; }
+    .biaya-row { display: flex; justify-content: space-between; gap: 1rem; padding: 10px 0; border-bottom: 1px dashed var(--cream-dark); font-size: 14px; color: var(--text-mid); }
+    .biaya-row strong { color: var(--text-dark); font-weight: 600; white-space: nowrap; }
+    .biaya-card .btn-primary { margin-top: auto; text-align: center; background: var(--blue-dark); color: var(--white); }
+    .biaya-card .btn-primary:hover { background: var(--blue-mid); }
+    .biaya-card .spacer { height: 1.2rem; }
+    .biaya-note { margin-top: 1.5rem; font-size: 13px; color: var(--text-mid); }
+    .beasiswa-box { margin-top: 1.5rem; padding: 1.2rem 1.4rem; background: #e8f1fb; border-left: 3px solid var(--blue-mid); border-radius: var(--radius); display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .beasiswa-box h4 { font-size: 15px; color: var(--blue-dark); margin-bottom: 2px; }
+    .beasiswa-box p { font-size: 14px; color: var(--text-mid); }
+    .beasiswa-box a { background: var(--blue-dark); color: var(--white); text-decoration: none; font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: var(--radius); }
+
+    /* ── FAQ ── */
+    #faq { background: var(--cream); }
+    .faq-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .faq-list details { background: var(--white); border: 1px solid var(--cream-dark); border-radius: var(--radius); padding: 0 1.2rem; }
+    .faq-list summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 1rem 0; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: '+'; color: var(--blue-mid); font-size: 20px; line-height: 1; }
+    .faq-list details[open] summary::after { content: '\2212'; }
+    .faq-list details p { padding: 0 0 1rem; color: var(--text-mid); font-size: 14px; line-height: 1.7; }
+    @media (max-width: 900px) { .biaya-grid { grid-template-columns: 1fr; } }
+
+    /* tampilan per halaman */
+    #pengumuman[data-kosong="1"] { display: none !important; }
+    #profil, #program, #biaya, #faq, #galeri, #pendaftaran, #kontak { min-height: calc(100vh - 64px); }
+    .nav-links a.active { color: var(--gold-light); background: rgba(255,255,255,0.1); }
+
+    .faq-note { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--cream-dark); font-size: 13px; color: var(--text-mid); }
+
+    /* footer lengkap */
+    footer { text-align: left; padding: 3.5rem 2rem 1.5rem; font-size: 14px; }
+    .footer-inner { max-width: 900px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 2rem; }
+    footer h3 { font-family: 'Fraunces', serif; color: var(--white); font-size: 1.3rem; margin-bottom: 0.8rem; }
+    footer h4 { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.9rem; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 0.55rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+    footer a:hover { color: var(--gold-light); }
+    .footer-brand p { color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 0.8rem; }
+    .footer-legal { font-size: 12px; color: rgba(255,255,255,0.5) !important; }
+    .footer-social { display: flex; align-items: center; gap: 12px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12); }
+    .footer-social span { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .footer-social a { border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 6px 16px; font-size: 13px; }
+    .footer-bottom { margin-top: 1.5rem; font-size: 12px; color: rgba(255,255,255,0.5); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+
+    /* ringkasan beranda */
+    #ringkasan { background: var(--white); }
+    .home-block { margin-top: 3.5rem; }
+    .home-block:first-child { margin-top: 0; }
+    .home-block .program-grid { margin-top: 1.5rem; }
+    .more-link { display: inline-block; margin-top: 1.2rem; color: var(--blue-mid); font-weight: 600; font-size: 14px; text-decoration: none; }
+    .more-link:hover { text-decoration: underline; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 1.5rem; }
+    .why-item { background: var(--cream); border: 1px solid var(--cream-dark); border-radius: var(--radius-lg); padding: 1.4rem; }
+    .why-item span { font-size: 26px; }
+    .why-item h3 { font-size: 15px; margin: 0.6rem 0 4px; color: var(--text-dark); }
+    .why-item p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+    .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 2rem; margin-top: 1.5rem; }
+    @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .why-grid, .steps-grid { grid-template-columns: 1fr; } }
+
+    /* tampilan lebih polos */
+    :root { --radius: 6px; --radius-lg: 8px; }
+    #beranda { background: var(--blue-dark); }
+    #beranda::before, #beranda::after { display: none; }
+    .hero-title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+    .stat-card { background: none; border: 0; border-left: 2px solid rgba(255,255,255,0.3); border-radius: 0; padding: 0.2rem 0 0.2rem 1rem; }
+    .stat-num { font-size: 1.9rem; }
+    .section-label { display: none; }
+    .program-card:hover, .biaya-card:hover { transform: none; box-shadow: none; }
+    .btn-primary:hover, .form-submit:hover, .wa-float:hover { transform: none; }
+    .prog-icon { background: none; color: var(--blue-mid); width: auto; height: auto; justify-content: flex-start; font-family: 'Fraunces', serif; font-size: 2.2rem; line-height: 1; margin-bottom: 0.6rem; }
+    .kontak-item h4 { text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
+    .why-item { background: none; border: 0; border-top: 2px solid var(--blue-mid); border-radius: 0; padding: 1rem 0 0; }
+    .why-item h3 { margin-top: 0; }
+    .beasiswa-box { border-radius: 0 var(--radius) var(--radius) 0; }
+
+    /* hero berfoto: ganti foto cukup dengan mengubah nama file di baris ini */
+    :root { --hero-foto: url('graduation1.jpeg'); }
+    #beranda {
+      background:
+        linear-gradient(90deg, rgba(8,38,68,0.92) 0%, rgba(13,59,102,0.78) 55%, rgba(13,59,102,0.55) 100%),
+        var(--hero-foto) center / cover no-repeat,
+        var(--blue-dark);
+    }
+    .foto-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-top: 1.5rem; }
+    .foto-strip img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius); display: block; background: #eee; }
   </style>
 </head>
 <body>
@@ -468,27 +572,27 @@
   <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
   <ul class="nav-links" id="navLinks">
     <li><a href="#beranda">Beranda</a></li>
-    <li><a href="#pengumuman">Pengumuman</a></li>
     <li><a href="#profil">Profil</a></li>
     <li><a href="#program">Program</a></li>
+    <li><a href="#biaya">Biaya</a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="#galeri">Galeri</a></li>
     <li><a href="#kontak">Kontak</a></li>
     <li><a href="#pendaftaran" class="nav-cta">Daftar Sekarang</a></li>
   </ul>
 </nav>
 
-<a class="wa-float" href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
+<a class="wa-float" href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.5-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.7.700-1 1.500-1 2.400.1 1 .5 2 1.200 2.900 1.300 1.700 3 3 5 3.600.8.300 1.600.4 2.200.2.700-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200l-.5-.3z"/></svg></a>
 
 <!-- HERO -->
 <section id="beranda">
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-badge">✦ Pendidikan Nonformal Berkualitas</div>
       <h1 class="hero-title">
-        Wujudkan Impian Lewat <em>Pendidikan Kesetaraan</em>
+        Pendidikan kesetaraan Paket A, B, dan C di Tebet, Jakarta Selatan
       </h1>
       <p class="hero-desc">
-        PKBM Tjiliwoeng hadir untuk memberikan kesempatan belajar yang setara bagi semua masyarakat. Program Paket A, B, dan C setara SD, SMP, dan SMA.
+        PKBM Tjiliwoeng melayani warga belajar sejak 2007. Ijazah setara SD, SMP, dan SMA.
       </p>
       <div class="hero-btns">
         <a href="#pendaftaran" class="btn-primary">Daftar Sekarang</a>
@@ -513,12 +617,83 @@
 </section>
 
 <!-- PENGUMUMAN -->
-<section id="pengumuman">
+<section id="pengumuman" data-kosong="1">
   <div class="section-inner">
     <p class="section-label">Info Terkini</p>
     <h2 class="section-title">Pengumuman</h2>
     <p class="section-desc">Informasi dan pengumuman terbaru dari PKBM Tjiliwoeng.</p>
     <div class="pengumuman-list" id="pengumuman-list" style="margin-top:2rem;"></div>
+  </div>
+</section>
+
+<!-- RINGKASAN BERANDA -->
+<section id="ringkasan">
+  <div class="section-inner">
+
+    <div class="home-block">
+      <h2 class="section-title">Suasana Belajar</h2>
+      <div class="foto-strip">
+        <img src="belajar1.jpeg" alt="Kegiatan belajar di PKBM Tjiliwoeng" loading="lazy">
+        <img src="kegiatan3.jpeg" alt="Aktivitas peserta didik" loading="lazy">
+        <img src="lab-komputer.jpeg" alt="Lab komputer PKBM Tjiliwoeng" loading="lazy">
+      </div>
+      <a href="#galeri" class="more-link">Lihat semua foto →</a>
+    </div>
+
+    <div class="home-block">
+      <p class="section-label">Program Kami</p>
+      <h2 class="section-title">Pilih Paket yang Sesuai</h2>
+      <div class="program-grid">
+        <div class="program-card">
+          <div class="prog-icon">A</div>
+          <h3>Paket A</h3>
+          <p>Setara SD, untuk yang belum menuntaskan pendidikan dasar.</p>
+        </div>
+        <div class="program-card">
+          <div class="prog-icon">B</div>
+          <h3>Paket B</h3>
+          <p>Setara SMP, untuk meningkatkan kualitas wajib belajar 9 tahun.</p>
+        </div>
+        <div class="program-card">
+          <div class="prog-icon">C</div>
+          <h3>Paket C</h3>
+          <p>Setara SMA, ijazah diakui untuk melanjutkan kuliah dan bekerja.</p>
+        </div>
+      </div>
+      <a href="#program" class="more-link">Lihat semua program →</a>
+    </div>
+
+    <div class="beasiswa-box home-block">
+      <div>
+        <h4>SPP mulai Rp 150.000 per bulan</h4>
+        <p>Rincian biaya per paket tersedia, dan ada program beasiswa.</p>
+      </div>
+      <a href="#biaya">Lihat Biaya</a>
+    </div>
+
+    <div class="home-block">
+      <p class="section-label">Mengapa Kami</p>
+      <h2 class="section-title">Mengapa Memilih PKBM Tjiliwoeng</h2>
+      <div class="why-grid">
+        <div class="why-item"><h3>Terakreditasi A</h3><p>Lembaga resmi dengan izin operasional No. 4206/2013.</p></div>
+        <div class="why-item"><h3>Sejak 2007</h3><p>Melayani masyarakat Tebet dan sekitarnya.</p></div>
+        <div class="why-item"><h3>Lab Komputer</h3><p>Fasilitas komputer untuk menunjang belajar.</p></div>
+        <div class="why-item"><h3>Beasiswa</h3><p>Pendaftaran dibuka sepanjang tahun, tersedia program beasiswa.</p></div>
+      </div>
+    </div>
+
+    <div class="home-block">
+      <p class="section-label">Cara Daftar</p>
+      <h2 class="section-title">Daftar dalam 4 Langkah</h2>
+      <div class="steps-grid">
+        <div class="ppdb-step"><div class="step-num">1</div><p><strong>Isi formulir</strong> online dengan data lengkap.</p></div>
+        <div class="ppdb-step"><div class="step-num">2</div><p><strong>Kirim lewat WhatsApp</strong> yang terbuka otomatis.</p></div>
+        <div class="ppdb-step"><div class="step-num">3</div><p><strong>Datang ke sekretariat</strong> membawa KTP, ijazah terakhir, dan pas foto 3×4.</p></div>
+        <div class="ppdb-step"><div class="step-num">4</div><p><strong>Registrasi ulang</strong> dan mulai belajar.</p></div>
+      </div>
+      <a href="#pendaftaran" class="btn-primary" style="margin-top:1rem;">Daftar Sekarang</a>
+    </div>
+
   </div>
 </section>
 
@@ -539,7 +714,7 @@
         </p>
         <div class="visi-misi">
           <div class="vm-item">
-            <h4>🎯 Visi</h4>
+            <h4>Visi</h4>
             <ul>
               <li>Meningkatkan kualitas pengembangan PKBM dalam melayani pendidikan sepanjang hayat melalui Pendidikan Non Formal.</li>
               <li>Meningkatkan kualitas layanan Pendidikan Non Formal terhadap peserta didik agar mampu bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan ke jenjang pendidikan berikutnya.</li>
@@ -551,7 +726,7 @@
             </ul>
           </div>
           <div class="vm-item">
-            <h4>🚀 Misi</h4>
+            <h4>Misi</h4>
             <ul>
               <li>Terpenuhinya kualitas PKBM dalam melayani pendidikan sepanjang hayat melalui pendidikan non formal.</li>
               <li>Terpenuhinya kualitas kompetensi peserta didik melalui layanan pendidikan non formal, untuk bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan pendidikan ke jenjang berikutnya.</li>
@@ -622,6 +797,75 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- BIAYA -->
+<section id="biaya">
+  <div class="section-inner">
+    <p class="section-label">Rincian Biaya</p>
+    <h2 class="section-title">Biaya Pendidikan</h2>
+    <p class="section-desc">Rincian biaya tahun ajaran 2027/2028.</p>
+    <div class="biaya-grid">
+      <div class="biaya-card">
+        <h3>Paket A</h3>
+        <p class="sub">Setara SD</p>
+        <div class="biaya-row"><span>Uang pangkal</span><strong>Rp 3.000.000</strong></div>
+        <div class="biaya-row"><span>SPP per bulan</span><strong>Rp 150.000</strong></div>
+        <div class="biaya-row"><span>Uang ujian</span><strong>Rp 700.000</strong></div>
+        <div class="biaya-row"><span>Uang seragam</span><strong>Rp 125.000</strong></div>
+        <div class="spacer"></div>
+        <a href="#pendaftaran" class="btn-primary" onclick="pilihProgram('Paket A (Setara SD)')">Daftar Paket A</a>
+      </div>
+      <div class="biaya-card">
+        <h3>Paket B</h3>
+        <p class="sub">Setara SMP</p>
+        <div class="biaya-row"><span>Uang pangkal</span><strong>Rp 3.000.000</strong></div>
+        <div class="biaya-row"><span>SPP per bulan</span><strong>Rp 200.000</strong></div>
+        <div class="biaya-row"><span>Uang ujian</span><strong>Rp 700.000</strong></div>
+        <div class="biaya-row"><span>Uang seragam</span><strong>Rp 125.000</strong></div>
+        <div class="spacer"></div>
+        <a href="#pendaftaran" class="btn-primary" onclick="pilihProgram('Paket B (Setara SMP)')">Daftar Paket B</a>
+      </div>
+      <div class="biaya-card">
+        <h3>Paket C</h3>
+        <p class="sub">Setara SMA (IPS)</p>
+        <div class="biaya-row"><span>Uang pangkal</span><strong>Rp 3.000.000</strong></div>
+        <div class="biaya-row"><span>SPP per bulan</span><strong>Rp 250.000</strong></div>
+        <div class="biaya-row"><span>Uang ujian</span><strong>Rp 700.000</strong></div>
+        <div class="biaya-row"><span>Uang seragam</span><strong>Rp 125.000</strong></div>
+        <div class="spacer"></div>
+        <a href="#pendaftaran" class="btn-primary" onclick="pilihProgram('Paket C (Setara SMA)')">Daftar Paket C</a>
+      </div>
+    </div>
+    <p class="biaya-note">Biaya di atas belum termasuk kegiatan wisuda dan outing class.</p>
+    <div class="beasiswa-box">
+      <div>
+        <h4>Program Beasiswa</h4>
+        <p>PKBM Tjiliwoeng menyediakan program beasiswa. Hubungi kami untuk syarat dan ketentuannya.</p>
+      </div>
+      <a href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya%20tentang%20program%20beasiswa" target="_blank" rel="noopener">Tanya Beasiswa</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <p class="section-label">Pertanyaan Umum</p>
+    <h2 class="section-title">FAQ</h2>
+    <p class="section-desc">Jawaban untuk pertanyaan yang sering diajukan calon peserta.</p>
+    <div class="faq-list">
+      <details open><summary>Apakah ijazah dari PKBM Tjiliwoeng diakui negara?</summary><p>Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan.</p></details>
+      <details><summary>Berapa biaya pendidikan di PKBM Tjiliwoeng?</summary><p>Rincian biaya per paket ada di bagian Biaya di atas. Biaya tersebut belum termasuk kegiatan wisuda dan outing class.</p></details>
+      <details><summary>Apakah ada program beasiswa?</summary><p>Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya.</p></details>
+      <details><summary>Bagaimana cara mendaftar?</summary><p>Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang.</p></details>
+      <details><summary>Dokumen apa yang harus dibawa?</summary><p>Fotokopi KTP, ijazah terakhir, dan pas foto 3×4.</p></details>
+      <details><summary>Kapan pendaftaran dibuka?</summary><p>Pendaftaran dibuka sepanjang tahun.</p></details>
+      <details><summary>Di mana lokasi dan jam operasional sekretariat?</summary><p>Jl. Manggarai Utara 2 No.15, Manggarai, Tebet, Jakarta Selatan. Buka Senin sampai Sabtu pukul 08.00 sampai 17.00, hari Minggu tutup.</p></details>
+    </div>
+    <p class="faq-note">Regulasi pendidikan kesetaraan dapat berubah. Informasi di halaman ini dapat diperbarui sewaktu-waktu.</p>
+  </div>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah ijazah dari PKBM Tjiliwoeng diakui negara?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan."}}, {"@type": "Question", "name": "Berapa biaya pendidikan di PKBM Tjiliwoeng?", "acceptedAnswer": {"@type": "Answer", "text": "Rincian biaya per paket ada di bagian Biaya di atas. Biaya tersebut belum termasuk kegiatan wisuda dan outing class."}}, {"@type": "Question", "name": "Apakah ada program beasiswa?", "acceptedAnswer": {"@type": "Answer", "text": "Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya."}}, {"@type": "Question", "name": "Bagaimana cara mendaftar?", "acceptedAnswer": {"@type": "Answer", "text": "Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang."}}, {"@type": "Question", "name": "Dokumen apa yang harus dibawa?", "acceptedAnswer": {"@type": "Answer", "text": "Fotokopi KTP, ijazah terakhir, dan pas foto 3×4."}}, {"@type": "Question", "name": "Kapan pendaftaran dibuka?", "acceptedAnswer": {"@type": "Answer", "text": "Pendaftaran dibuka sepanjang tahun."}}, {"@type": "Question", "name": "Di mana lokasi dan jam operasional sekretariat?", "acceptedAnswer": {"@type": "Answer", "text": "Jl. Manggarai Utara 2 No.15, Manggarai, Tebet, Jakarta Selatan. Buka Senin sampai Sabtu pukul 08.00 sampai 17.00, hari Minggu tutup."}}]}</script>
 </section>
 
 <!-- GALERI -->
@@ -695,7 +939,7 @@
         </div>
 
         <div class="info-penting">
-          <p class="t">💡 Info Penting</p>
+          <p class="t">Info Penting</p>
           <p class="b">Pendaftaran dibuka sepanjang tahun. Hubungi kami jika ada pertanyaan.</p>
         </div>
       </div>
@@ -703,6 +947,9 @@
       <div class="ppdb-form">
         <h3>Formulir Pendaftaran</h3>
         <div id="form-content">
+          <div style="position:absolute;left:-9999px;" aria-hidden="true">
+            <label>Jangan diisi <input type="text" id="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label>Nama Lengkap *</label>
@@ -767,35 +1014,30 @@
     <div class="kontak-grid">
       <div class="kontak-items">
         <div class="kontak-item">
-          <div class="kontak-icon">📍</div>
           <div>
             <h4>Alamat</h4>
             <p>Jl. Manggarai Utara 2 No.15, RT.9/RW.1, Manggarai, Kec. Tebet, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12850</p>
           </div>
         </div>
         <div class="kontak-item">
-          <div class="kontak-icon">📞</div>
           <div>
             <h4>Telepon / WhatsApp</h4>
             <p><a href="tel:+6282249001909">0822-4900-1909</a></p>
           </div>
         </div>
         <div class="kontak-item">
-          <div class="kontak-icon">✉️</div>
           <div>
             <h4>Email</h4>
             <p><a href="mailto:pkbmtjiliwoengs@gmail.com">pkbmtjiliwoengs@gmail.com</a></p>
           </div>
         </div>
         <div class="kontak-item">
-          <div class="kontak-icon">🕐</div>
           <div>
             <h4>Jam Operasional</h4>
             <p>Senin – Sabtu: 08.00 – 17.00<br>Minggu: Tutup</p>
           </div>
         </div>
         <div class="kontak-item">
-          <div class="kontak-icon">📘</div>
           <div>
             <h4>Media Sosial</h4>
             <p><a href="https://www.instagram.com/homeschooling_tjiliwoeng/" target="_blank" rel="noopener">@homeschooling_tjiliwoeng</a> (Instagram)</p>
@@ -815,7 +1057,46 @@
 
 <!-- FOOTER -->
 <footer>
-  <p>© <span id="tahunSekarang">2026</span> <span>PKBM Tjiliwoeng</span>. Hak cipta dilindungi. Dibuat dengan ❤️ untuk pendidikan Indonesia.</p>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>PKBM Tjiliwoeng</h3>
+        <p>Pendidikan kesetaraan Paket A, B, dan C di Tebet, Jakarta Selatan. Melayani masyarakat sejak 2007.</p>
+        <p class="footer-legal">NPSN P2966611 · Izin Operasional No. 4206/2013 · Akreditasi A</p>
+      </div>
+      <div>
+        <h4>Program</h4>
+        <ul>
+          <li><a href="#program">Paket A, B, C</a></li>
+          <li><a href="#biaya">Biaya &amp; Beasiswa</a></li>
+          <li><a href="#galeri">Galeri Kegiatan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <ul>
+          <li><a href="#profil">Profil &amp; Legalitas</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#pendaftaran">Daftar Online</a></li>
+          <li><a href="#kontak">Kontak &amp; Lokasi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hubungi</h4>
+        <ul>
+          <li><a href="https://wa.me/6282249001909" target="_blank" rel="noopener">WhatsApp 0822-4900-1909</a></li>
+          <li><a href="mailto:pkbmtjiliwoengs@gmail.com">pkbmtjiliwoengs@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-social">
+      <span>Ikuti</span>
+      <a href="https://www.instagram.com/homeschooling_tjiliwoeng/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="tahunSekarang">2026</span> PKBM Tjiliwoeng. Hak cipta dilindungi.</p>
+    </div>
+  </div>
 </footer>
 
 <!-- LIGHTBOX -->
@@ -833,10 +1114,18 @@
 ========================= */
 const NOMOR_WA_PKBM = '6282249001909';
 
+/* Isi dengan URL Web App dari Google Apps Script (berakhiran /exec).
+   Kalau dikosongkan, formulir hanya ke WhatsApp dan pengumuman memakai DAFTAR_PENGUMUMAN. */
+const URL_SHEET = 'https://script.google.com/macros/s/AKfycbwEYlmgbce5OjLKIn_wAmSyNz_b5e1YzfqjCk4mT3vU0w15Er85klnOrw6Nv6Oo4G-FCg/exec';
+
 function formatWA(n) {
   n = n.replace(/\D/g, '');
   if (n.startsWith('0')) n = '62' + n.slice(1);
   return n;
+}
+
+function pilihProgram(nilai) {
+  document.getElementById('pilihan_program').value = nilai;
 }
 
 function submitForm() {
@@ -871,6 +1160,16 @@ Alamat: ${alamat}`;
 
   const url = `https://wa.me/${NOMOR_WA_PKBM}?text=${encodeURIComponent(pesan)}`;
   window.open(url, '_blank');
+
+  // simpan juga ke Google Sheet (tidak menghalangi WhatsApp kalau gagal)
+  if (URL_SHEET) {
+    const data = new URLSearchParams({
+      nama, tgl_lahir: tgl, jk, program, wa: waBersih, pendidikan, alamat,
+      website: document.getElementById('website').value
+    });
+    fetch(URL_SHEET, { method: 'POST', mode: 'no-cors', body: data, keepalive: true })
+      .catch(() => {});
+  }
 
   ['nama', 'tgl_lahir', 'jk', 'pilihan_program', 'wa', 'alamat', 'pendidikan']
     .forEach(id => { document.getElementById(id).value = ''; });
@@ -938,27 +1237,74 @@ const DAFTAR_PENGUMUMAN = [];
 const esc = s => String(s ?? '').replace(/[&<>"']/g,
   c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function renderPengumuman() {
+function renderPengumuman(data) {
   const list = document.getElementById('pengumuman-list');
   if (!list) return;
-  if (!DAFTAR_PENGUMUMAN || DAFTAR_PENGUMUMAN.length === 0) {
-    list.innerHTML = '<div class="empty-state"><span class="empty-icon">📭</span><p>Belum ada pengumuman saat ini.</p></div>';
+  const items = data || DAFTAR_PENGUMUMAN;
+  const sec = document.getElementById('pengumuman');
+  if (sec) { if (items && items.length) delete sec.dataset.kosong; else sec.dataset.kosong = '1'; }
+  if (!items || items.length === 0) {
+    list.innerHTML = '<div class="empty-state"><p>Belum ada pengumuman saat ini.</p></div>';
     return;
   }
-  list.innerHTML = DAFTAR_PENGUMUMAN.slice().reverse().map(p => `
+  list.innerHTML = items.slice().reverse().map(p => `
     <div class="pengumuman-card ${p.kategori === 'Penting' ? 'penting' : ''}">
       <div class="p-top">
         <div class="p-title-wrap">
           <span class="p-badge">${esc(p.kategori || 'Umum')}</span>
           <span class="p-title">${esc(p.judul)}</span>
         </div>
-        <span class="p-date">📅 ${esc(p.tanggal || '')}</span>
+        <span class="p-date">${esc(p.tanggal || '')}</span>
       </div>
       <p class="p-body">${esc(p.isi)}</p>
     </div>
   `).join('');
 }
-renderPengumuman();
+/* ambil pengumuman dari Google Sheet kalau URL_SHEET diisi */
+async function muatPengumuman() {
+  if (!URL_SHEET) { renderPengumuman(); return; }
+  const list = document.getElementById('pengumuman-list');
+  list.innerHTML = '<div class="empty-state"><p>Memuat pengumuman...</p></div>';
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 8000);
+    const res = await fetch(URL_SHEET + '?aksi=pengumuman', { signal: ctrl.signal });
+    clearTimeout(t);
+    const json = await res.json();
+    renderPengumuman(Array.isArray(json.data) ? json.data : []);
+  } catch (e) {
+    renderPengumuman(); // cadangan: array lokal
+  }
+}
+muatPengumuman();
+
+/* tampilan per halaman: klik menu hanya menampilkan bagian itu */
+const VIEWS = {
+  beranda: ['beranda', 'pengumuman', 'ringkasan'], profil: ['profil'], program: ['program'],
+  biaya: ['biaya'], faq: ['faq'], galeri: ['galeri'],
+  pendaftaran: ['pendaftaran'], kontak: ['kontak']
+};
+const JUDUL = {
+  beranda: 'PKBM Tjiliwoeng | Paket A, B, C di Tebet, Jakarta Selatan', profil: 'Profil', program: 'Program', biaya: 'Biaya',
+  faq: 'FAQ', galeri: 'Galeri', pendaftaran: 'Pendaftaran', kontak: 'Kontak'
+};
+function tampil() {
+  let h = decodeURIComponent(location.hash.replace('#', '')) || 'beranda';
+  let target = null;
+  if (h === 'pengumuman') { target = 'pengumuman'; h = 'beranda'; }
+  if (!VIEWS[h]) h = 'beranda';
+  const semua = [...new Set(Object.values(VIEWS).flat())];
+  semua.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = VIEWS[h].includes(id) ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.classList.toggle('active', a.getAttribute('href') === '#' + h && !a.classList.contains('nav-cta')));
+  document.title = h === 'beranda' ? JUDUL.beranda : JUDUL[h] + ' | PKBM Tjiliwoeng';
+  const t = target && document.getElementById(target);
+  if (t && t.style.display !== 'none') t.scrollIntoView(); else window.scrollTo({ top: 0, behavior: 'instant' });
+}
+window.addEventListener('hashchange', tampil);
 
 /* menu hamburger */
 const navToggle = document.getElementById('navToggle');
@@ -1002,6 +1348,7 @@ lb.addEventListener('touchend', e => {
   if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
   touchX = null;
 });
+tampil();
 </script>
 </body>
 </html>
