@@ -464,18 +464,6 @@
     .nav-links a { padding: 8px 10px; }
     .nav-cta { padding: 8px 16px !important; }
 
-    /* ── BIAYA ── */
-    #biaya { background: var(--white); }
-    .biaya-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
-    .biaya-card { background: var(--cream); border: 1px solid var(--cream-dark); border-radius: var(--radius-lg); padding: 1.8rem; display: flex; flex-direction: column; }
-    .biaya-card h3 { font-size: 18px; font-weight: 600; color: var(--blue-dark); }
-    .biaya-card .sub { font-size: 13px; color: var(--text-light); margin-bottom: 1rem; }
-    .biaya-row { display: flex; justify-content: space-between; gap: 1rem; padding: 10px 0; border-bottom: 1px dashed var(--cream-dark); font-size: 14px; color: var(--text-mid); }
-    .biaya-row strong { color: var(--text-dark); font-weight: 600; white-space: nowrap; }
-    .biaya-card .btn-primary { margin-top: auto; text-align: center; background: var(--blue-dark); color: var(--white); }
-    .biaya-card .btn-primary:hover { background: var(--blue-mid); }
-    .biaya-card .spacer { height: 1.2rem; }
-    .biaya-note { margin-top: 1.5rem; font-size: 13px; color: var(--text-mid); }
     .beasiswa-box { margin-top: 1.5rem; padding: 1.2rem 1.4rem; background: #e8f1fb; border-left: 3px solid var(--blue-mid); border-radius: var(--radius); display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
     .beasiswa-box h4 { font-size: 15px; color: var(--blue-dark); margin-bottom: 2px; }
     .beasiswa-box p { font-size: 14px; color: var(--text-mid); }
@@ -490,11 +478,9 @@
     .faq-list summary::after { content: '+'; color: var(--blue-mid); font-size: 20px; line-height: 1; }
     .faq-list details[open] summary::after { content: '\2212'; }
     .faq-list details p { padding: 0 0 1rem; color: var(--text-mid); font-size: 14px; line-height: 1.7; }
-    @media (max-width: 900px) { .biaya-grid { grid-template-columns: 1fr; } }
 
     /* tampilan per halaman */
     #pengumuman[data-kosong="1"] { display: none !important; }
-    #profil, #program, #biaya, #faq, #galeri, #pendaftaran, #kontak { min-height: calc(100vh - 64px); }
     .nav-links a.active { color: var(--gold-light); background: rgba(255,255,255,0.1); }
 
     .faq-note { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--cream-dark); font-size: 13px; color: var(--text-mid); }
@@ -541,7 +527,6 @@
     .stat-card { background: none; border: 0; border-left: 2px solid rgba(255,255,255,0.3); border-radius: 0; padding: 0.2rem 0 0.2rem 1rem; }
     .stat-num { font-size: 1.9rem; }
     .section-label { display: none; }
-    .program-card:hover, .biaya-card:hover { transform: none; box-shadow: none; }
     .btn-primary:hover, .form-submit:hover, .wa-float:hover { transform: none; }
     .prog-icon { background: none; color: var(--blue-mid); width: auto; height: auto; justify-content: flex-start; font-family: 'Fraunces', serif; font-size: 2.2rem; line-height: 1; margin-bottom: 0.6rem; }
     .kontak-item h4 { text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
@@ -574,7 +559,6 @@
     <li><a href="#beranda">Beranda</a></li>
     <li><a href="#profil">Profil</a></li>
     <li><a href="#program">Program</a></li>
-    <li><a href="#biaya">Biaya</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#galeri">Galeri</a></li>
     <li><a href="#kontak">Kontak</a></li>
@@ -665,10 +649,10 @@
 
     <div class="beasiswa-box home-block">
       <div>
-        <h4>SPP mulai Rp 150.000 per bulan</h4>
-        <p>Rincian biaya per paket tersedia, dan ada program beasiswa.</p>
+        <h4>Informasi Pendaftaran</h4>
+        <p>Hubungi kami untuk informasi lebih lanjut mengenai biaya pendidikan dan program beasiswa.</p>
       </div>
-      <a href="#biaya">Lihat Biaya</a>
+      <a href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran" target="_blank" rel="noopener">Hubungi Kami</a>
     </div>
 
     <div class="home-block">
@@ -799,55 +783,6 @@
   </div>
 </section>
 
-<!-- BIAYA -->
-<section id="biaya">
-  <div class="section-inner">
-    <p class="section-label">Rincian Biaya</p>
-    <h2 class="section-title">Biaya Pendidikan</h2>
-    <p class="section-desc">Rincian biaya tahun ajaran 2027/2028.</p>
-    <div class="biaya-grid">
-      <div class="biaya-card">
-        <h3>Paket A</h3>
-        <p class="sub">Setara SD</p>
-        <div class="biaya-row"><span>Uang pangkal</span><strong>Rp 3.000.000</strong></div>
-        <div class="biaya-row"><span>SPP per bulan</span><strong>Rp 150.000</strong></div>
-        <div class="biaya-row"><span>Uang ujian</span><strong>Rp 700.000</strong></div>
-        <div class="biaya-row"><span>Uang seragam</span><strong>Rp 125.000</strong></div>
-        <div class="spacer"></div>
-        <a href="#pendaftaran" class="btn-primary" onclick="pilihProgram('Paket A (Setara SD)')">Daftar Paket A</a>
-      </div>
-      <div class="biaya-card">
-        <h3>Paket B</h3>
-        <p class="sub">Setara SMP</p>
-        <div class="biaya-row"><span>Uang pangkal</span><strong>Rp 3.000.000</strong></div>
-        <div class="biaya-row"><span>SPP per bulan</span><strong>Rp 200.000</strong></div>
-        <div class="biaya-row"><span>Uang ujian</span><strong>Rp 700.000</strong></div>
-        <div class="biaya-row"><span>Uang seragam</span><strong>Rp 125.000</strong></div>
-        <div class="spacer"></div>
-        <a href="#pendaftaran" class="btn-primary" onclick="pilihProgram('Paket B (Setara SMP)')">Daftar Paket B</a>
-      </div>
-      <div class="biaya-card">
-        <h3>Paket C</h3>
-        <p class="sub">Setara SMA (IPS)</p>
-        <div class="biaya-row"><span>Uang pangkal</span><strong>Rp 3.000.000</strong></div>
-        <div class="biaya-row"><span>SPP per bulan</span><strong>Rp 250.000</strong></div>
-        <div class="biaya-row"><span>Uang ujian</span><strong>Rp 700.000</strong></div>
-        <div class="biaya-row"><span>Uang seragam</span><strong>Rp 125.000</strong></div>
-        <div class="spacer"></div>
-        <a href="#pendaftaran" class="btn-primary" onclick="pilihProgram('Paket C (Setara SMA)')">Daftar Paket C</a>
-      </div>
-    </div>
-    <p class="biaya-note">Biaya di atas belum termasuk kegiatan wisuda dan outing class.</p>
-    <div class="beasiswa-box">
-      <div>
-        <h4>Program Beasiswa</h4>
-        <p>PKBM Tjiliwoeng menyediakan program beasiswa. Hubungi kami untuk syarat dan ketentuannya.</p>
-      </div>
-      <a href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya%20tentang%20program%20beasiswa" target="_blank" rel="noopener">Tanya Beasiswa</a>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section id="faq">
   <div class="section-inner">
@@ -856,7 +791,7 @@
     <p class="section-desc">Jawaban untuk pertanyaan yang sering diajukan calon peserta.</p>
     <div class="faq-list">
       <details open><summary>Apakah ijazah dari PKBM Tjiliwoeng diakui negara?</summary><p>Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan.</p></details>
-      <details><summary>Berapa biaya pendidikan di PKBM Tjiliwoeng?</summary><p>Rincian biaya per paket ada di bagian Biaya di atas. Biaya tersebut belum termasuk kegiatan wisuda dan outing class.</p></details>
+      <details><summary>Bagaimana cara mengetahui biaya pendidikan?</summary><p>Silakan hubungi PKBM Tjiliwoeng melalui WhatsApp di 0822-4900-1909 untuk memperoleh informasi biaya pendidikan.</p></details>
       <details><summary>Apakah ada program beasiswa?</summary><p>Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya.</p></details>
       <details><summary>Bagaimana cara mendaftar?</summary><p>Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang.</p></details>
       <details><summary>Dokumen apa yang harus dibawa?</summary><p>Fotokopi KTP, ijazah terakhir, dan pas foto 3×4.</p></details>
@@ -865,7 +800,7 @@
     </div>
     <p class="faq-note">Regulasi pendidikan kesetaraan dapat berubah. Informasi di halaman ini dapat diperbarui sewaktu-waktu.</p>
   </div>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah ijazah dari PKBM Tjiliwoeng diakui negara?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan."}}, {"@type": "Question", "name": "Berapa biaya pendidikan di PKBM Tjiliwoeng?", "acceptedAnswer": {"@type": "Answer", "text": "Rincian biaya per paket ada di bagian Biaya di atas. Biaya tersebut belum termasuk kegiatan wisuda dan outing class."}}, {"@type": "Question", "name": "Apakah ada program beasiswa?", "acceptedAnswer": {"@type": "Answer", "text": "Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya."}}, {"@type": "Question", "name": "Bagaimana cara mendaftar?", "acceptedAnswer": {"@type": "Answer", "text": "Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang."}}, {"@type": "Question", "name": "Dokumen apa yang harus dibawa?", "acceptedAnswer": {"@type": "Answer", "text": "Fotokopi KTP, ijazah terakhir, dan pas foto 3×4."}}, {"@type": "Question", "name": "Kapan pendaftaran dibuka?", "acceptedAnswer": {"@type": "Answer", "text": "Pendaftaran dibuka sepanjang tahun."}}, {"@type": "Question", "name": "Di mana lokasi dan jam operasional sekretariat?", "acceptedAnswer": {"@type": "Answer", "text": "Jl. Manggarai Utara 2 No.15, Manggarai, Tebet, Jakarta Selatan. Buka Senin sampai Sabtu pukul 08.00 sampai 17.00, hari Minggu tutup."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah ijazah dari PKBM Tjiliwoeng diakui negara?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan."}}, {"@type": "Question", "name": "Bagaimana cara mengetahui biaya pendidikan?", "acceptedAnswer": {"@type": "Answer", "text": "Silakan hubungi PKBM Tjiliwoeng melalui WhatsApp di 0822-4900-1909 untuk memperoleh informasi biaya pendidikan."}}, {"@type": "Question", "name": "Apakah ada program beasiswa?", "acceptedAnswer": {"@type": "Answer", "text": "Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya."}}, {"@type": "Question", "name": "Bagaimana cara mendaftar?", "acceptedAnswer": {"@type": "Answer", "text": "Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang."}}, {"@type": "Question", "name": "Dokumen apa yang harus dibawa?", "acceptedAnswer": {"@type": "Answer", "text": "Fotokopi KTP, ijazah terakhir, dan pas foto 3×4."}}, {"@type": "Question", "name": "Kapan pendaftaran dibuka?", "acceptedAnswer": {"@type": "Answer", "text": "Pendaftaran dibuka sepanjang tahun."}}, {"@type": "Question", "name": "Di mana lokasi dan jam operasional sekretariat?", "acceptedAnswer": {"@type": "Answer", "text": "Jl. Manggarai Utara 2 No.15, Manggarai, Tebet, Jakarta Selatan. Buka Senin sampai Sabtu pukul 08.00 sampai 17.00, hari Minggu tutup."}}]}</script>
 </section>
 
 <!-- GALERI -->
@@ -1068,7 +1003,6 @@
         <h4>Program</h4>
         <ul>
           <li><a href="#program">Paket A, B, C</a></li>
-          <li><a href="#biaya">Biaya &amp; Beasiswa</a></li>
           <li><a href="#galeri">Galeri Kegiatan</a></li>
         </ul>
       </div>
@@ -1281,11 +1215,11 @@ muatPengumuman();
 /* tampilan per halaman: klik menu hanya menampilkan bagian itu */
 const VIEWS = {
   beranda: ['beranda', 'pengumuman', 'ringkasan'], profil: ['profil'], program: ['program'],
-  biaya: ['biaya'], faq: ['faq'], galeri: ['galeri'],
+  faq: ['faq'], galeri: ['galeri'],
   pendaftaran: ['pendaftaran'], kontak: ['kontak']
 };
 const JUDUL = {
-  beranda: 'PKBM Tjiliwoeng | Paket A, B, C di Tebet, Jakarta Selatan', profil: 'Profil', program: 'Program', biaya: 'Biaya',
+  beranda: 'PKBM Tjiliwoeng | Paket A, B, C di Tebet, Jakarta Selatan', profil: 'Profil', program: 'Program',
   faq: 'FAQ', galeri: 'Galeri', pendaftaran: 'Pendaftaran', kontak: 'Kontak'
 };
 function tampil() {
