@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,918 +13,948 @@
   <link rel="icon" href="pkbm-Photoroom.png" />
   <link rel="canonical" href="https://pkbmtjiliwoeng.vercel.app/" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PKBM Tjiliwoeng","alternateName":["Homeschooling PKBM Tjiliwoeng"],"url":"https://pkbmtjiliwoeng.vercel.app/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah ijazah dari PKBM Tjiliwoeng diakui negara?","acceptedAnswer":{"@type":"Answer","text":"Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan."}},{"@type":"Question","name":"Bagaimana cara mengetahui biaya pendidikan?","acceptedAnswer":{"@type":"Answer","text":"Silakan hubungi PKBM Tjiliwoeng melalui WhatsApp di 0822-4900-1909 untuk memperoleh informasi biaya pendidikan."}},{"@type":"Question","name":"Apakah ada program beasiswa?","acceptedAnswer":{"@type":"Answer","text":"Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya."}},{"@type":"Question","name":"Bagaimana cara mendaftar?","acceptedAnswer":{"@type":"Answer","text":"Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang."}},{"@type":"Question","name":"Dokumen apa yang harus dibawa?","acceptedAnswer":{"@type":"Answer","text":"Fotokopi KTP, ijazah terakhir, dan pas foto 3×4."}},{"@type":"Question","name":"Kapan pendaftaran dibuka?","acceptedAnswer":{"@type":"Answer","text":"Pendaftaran dibuka sepanjang tahun."}},{"@type":"Question","name":"Di mana lokasi dan jam operasional sekretariat?","acceptedAnswer":{"@type":"Answer","text":"Jl. Manggarai Utara 2 No.15, Manggarai, Tebet, Jakarta Selatan. Buka Senin sampai Sabtu pukul 08.00 sampai 17.00, hari Minggu tutup."}}]}</script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0B1D51',
+              royal: '#0E319B',
+              blue: '#1E4AD8',
+              soft: '#EEF4FF',
+              orange: '#F58A1F',
+              orangeHover: '#E07710',
+            }
+          },
+          boxShadow: {
+            card: '0 10px 30px -10px rgba(14, 49, 155, 0.09)',
+            float: '0 18px 40px -12px rgba(11, 29, 81, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue-dark: #0d3b66;
-      --blue-mid: #1d6fb8;
-      --blue-light: #4a90d9;
-      --gold: #2e86de;
-      --gold-light: #a9cef4;
-      --cream: #ffffff;
-      --cream-dark: #e8f1fb;
-      --text-dark: #1a1a1a;
-      --text-mid: #4a4a4a;
-      --text-light: #7a7a7a;
-      --white: #ffffff;
-      --radius: 12px;
-      --radius-lg: 20px;
-    }
-
-    html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
-      color: var(--text-dark);
-      line-height: 1.6;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
     }
+    section { scroll-margin-top: 76px; }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(219, 234, 254, 0.92) 0%, rgba(238, 244, 255, 0.45) 45%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(135deg, #F0F6FF 0%, #E7F0FF 55%, #F8FBFF 100%);
+    }
+    .hero-blob {
+      border-radius: 62% 38% 46% 54% / 60% 63% 37% 40%;
+    }
+    .dot-pattern {
+      background-image: radial-gradient(#F58A1F 1.6px, transparent 1.6px);
+      background-size: 10px 10px;
+    }
+    .dot-pattern-blue {
+      background-image: radial-gradient(#2563EB 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes blobMorph {
+      0%, 100% { border-radius: 62% 38% 46% 54% / 60% 63% 37% 40%; transform: scale(1) rotate(0deg); }
+      50% { border-radius: 48% 52% 62% 38% / 44% 56% 44% 56%; transform: scale(1.04) rotate(4deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .animate-float-delay { animation: floatSlow 4.6s ease-in-out 1s infinite; }
+    .animate-blob { animation: blobMorph 9s ease-in-out infinite; }
+    .hero-enter { animation: fadeSlideUp 0.7s ease-out both; }
+    .hero-enter-delay { animation: fadeSlideUp 0.75s ease-out 0.18s both; }
 
-    /* ── NAVBAR ── */
-    nav {
-      position: fixed; top: 0; width: 100%; z-index: 999;
-      background: rgba(13,59,102,0.96);
-      backdrop-filter: blur(8px);
-      padding: 0 2rem;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px;
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
-    .nav-logo {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none; color: var(--white);
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .nav-logo span { font-size: 15px; font-weight: 600; letter-spacing: 0.3px; }
-    .nav-links { display: flex; gap: 0; list-style: none; }
-    .nav-links a {
-      color: rgba(255,255,255,0.8); text-decoration: none;
-      padding: 8px 14px; font-size: 14px; border-radius: 6px;
-      transition: all 0.2s;
-    }
-    .nav-links a:hover { color: var(--gold-light); background: rgba(255,255,255,0.08); }
-    .nav-cta {
-      background: var(--gold); color: var(--blue-dark) !important;
-      font-weight: 600 !important; padding: 8px 18px !important;
-    }
-    .nav-cta:hover { background: var(--gold-light) !important; }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
 
-    /* ── HERO ── */
-    #beranda {
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0d3b66 0%, #1d6fb8 50%, #0d3b66 100%);
-      display: flex; align-items: center;
-      padding: 80px 2rem 60px;
-      position: relative; overflow: hidden;
-    }
-    #beranda::before {
-      content: '';
-      position: absolute; top: -100px; right: -100px;
-      width: 500px; height: 500px;
-      border-radius: 50%;
-      background: rgba(46,134,222,0.08);
-    }
-    #beranda::after {
-      content: '';
-      position: absolute; bottom: -80px; left: -80px;
-      width: 400px; height: 400px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.04);
-    }
-    .hero-inner {
-      max-width: 900px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
-      position: relative; z-index: 1;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(46,134,222,0.2); border: 1px solid rgba(46,134,222,0.4);
-      color: var(--gold-light); font-size: 12px; font-weight: 600;
-      padding: 6px 14px; border-radius: 20px; letter-spacing: 1px;
-      text-transform: uppercase; margin-bottom: 1.5rem;
-    }
-    .hero-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 600; color: var(--white);
-      line-height: 1.2; margin-bottom: 1rem;
-    }
-    .hero-title em { color: var(--gold-light); font-style: italic; }
-    .hero-desc {
-      color: rgba(255,255,255,0.75); font-size: 16px; margin-bottom: 2rem; line-height: 1.7;
-    }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--gold); color: var(--blue-dark);
-      font-weight: 600; font-size: 15px;
-      padding: 12px 24px; border-radius: var(--radius);
-      text-decoration: none; transition: all 0.2s;
-      display: inline-block; border: none; cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-    .btn-outline {
-      border: 1.5px solid rgba(255,255,255,0.4); color: var(--white);
-      font-weight: 500; font-size: 15px;
-      padding: 12px 24px; border-radius: var(--radius);
-      text-decoration: none; transition: all 0.2s;
-      display: inline-block;
-    }
-    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
-
-    .hero-stats {
-      display: flex; flex-direction: column; gap: 1rem;
-    }
-    .stat-card {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: var(--radius); padding: 1.2rem 1.5rem;
-    }
-    .stat-num {
-      font-family: 'Fraunces', serif;
-      font-size: 2.2rem; font-weight: 600;
-      color: var(--gold-light); line-height: 1;
-    }
-    .stat-label { color: rgba(255,255,255,0.7); font-size: 14px; margin-top: 4px; }
-
-    /* ── SECTION WRAPPER ── */
-    section { padding: 80px 2rem; }
-    .section-inner { max-width: 900px; margin: 0 auto; }
-    .section-label {
-      font-size: 12px; font-weight: 600; letter-spacing: 2px;
-      text-transform: uppercase; color: var(--blue-mid);
-      margin-bottom: 0.5rem;
-    }
-    .section-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      font-weight: 600; color: var(--text-dark);
-      line-height: 1.25; margin-bottom: 1rem;
-    }
-    .section-desc { color: var(--text-mid); font-size: 16px; max-width: 580px; line-height: 1.7; }
-
-    /* ── PROFIL ── */
-    #profil { background: var(--white); }
-    .profil-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
-      margin-top: 3rem;
-    }
-    .profil-text p { color: var(--text-mid); font-size: 15px; line-height: 1.8; margin-bottom: 1rem; }
-    .visi-misi { margin-top: 1.5rem; }
-    .vm-item {
-      border-left: 3px solid var(--blue-mid);
-      padding: 1rem 1rem 1rem 1.2rem;
-      margin-bottom: 1rem;
-      background: var(--cream);
-      border-radius: 0 var(--radius) var(--radius) 0;
-    }
-    .vm-item h4 { font-weight: 600; color: var(--blue-dark); margin-bottom: 8px; font-size: 14px; }
-    .vm-item ul { padding-left: 1.2rem; }
-    .vm-item li { color: var(--text-mid); font-size: 14px; line-height: 1.6; margin-bottom: 6px; }
-
-    .profil-info { display: flex; flex-direction: column; gap: 1rem; }
-    .info-card {
-      background: var(--cream);
-      border-radius: var(--radius);
-      padding: 1.2rem 1.4rem;
-      border: 1px solid var(--cream-dark);
-    }
-    .info-card h4 { font-size: 12px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-    .info-card p { font-size: 15px; color: var(--text-dark); font-weight: 500; }
-
-    /* ── PROGRAM ── */
-    #program { background: var(--cream); }
-    .program-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
-    }
-    .program-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 1.8rem;
-      border: 1px solid var(--cream-dark);
-      transition: all 0.25s;
-    }
-    .program-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
-    .prog-icon {
-      width: 48px; height: 48px;
-      background: var(--blue-dark); color: var(--gold-light);
-      border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 22px; margin-bottom: 1rem;
-    }
-    .program-card h3 { font-size: 17px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
-    .program-card p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
-    .prog-tag {
-      display: inline-block; margin-top: 1rem;
-      background: #e8f1fb; color: var(--blue-mid);
-      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px;
-    }
-
-    /* ── GALERI ── */
-    #galeri { background: var(--white); }
-    .galeri-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.2rem;
-      margin-top: 3rem;
-    }
-    .galeri-item {
-      position: relative;
+    /* Accordion */
+    .accordion-content {
+      max-height: 0;
       overflow: hidden;
-      border-radius: 18px;
-      height: 260px;
-      background: #eee;
-      cursor: pointer;
-      transition: 0.3s ease;
+      transition: max-height 0.28s ease-out;
     }
-    .galeri-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-    .galeri-item:hover img { transform: scale(1.08); }
-    .galeri-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.1));
-      display: flex;
-      align-items: flex-end;
-      padding: 1rem;
-      pointer-events: none;
-    }
-    .galeri-overlay span { color: white; font-size: 15px; font-weight: 600; }
+    .accordion-item.open .accordion-content { max-height: 320px; }
+    .accordion-item.open .accordion-icon { transform: rotate(180deg); }
 
-    /* ── PENDAFTARAN ── */
-    #pendaftaran { background: var(--cream); }
-    .ppdb-wrap {
-      display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; margin-top: 3rem; align-items: start;
+    /* Lightbox */
+    .lightbox-backdrop {
+      background: rgba(8, 20, 54, 0.92);
+      backdrop-filter: blur(4px);
     }
-    .ppdb-info h3 {
-      font-family: 'Fraunces', serif; font-size: 1.4rem;
-      color: var(--blue-dark); margin-bottom: 1rem;
-    }
-    .ppdb-step {
-      display: flex; gap: 12px; align-items: flex-start; margin-bottom: 1.2rem;
-    }
-    .step-num {
-      min-width: 28px; height: 28px;
-      background: var(--blue-mid); color: var(--white);
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; margin-top: 2px;
-    }
-    .ppdb-step p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
-    .ppdb-step strong { color: var(--text-dark); font-weight: 600; }
+    .lightbox-img { touch-action: pan-y; }
 
-    .ppdb-form {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      border: 1px solid var(--cream-dark);
+    /* Graceful visual placeholder when local image files are missing in standalone preview */
+    .img-fallback-box {
+      background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 55%, #FEF3C7 100%);
     }
-    .ppdb-form h3 {
-      font-size: 18px; font-weight: 600; color: var(--text-dark);
-      margin-bottom: 1.5rem; padding-bottom: 1rem;
-      border-bottom: 1px solid var(--cream-dark);
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label {
-      display: block; font-size: 13px; font-weight: 600;
-      color: var(--text-mid); margin-bottom: 6px;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      border: 1.5px solid var(--cream-dark);
-      border-radius: 8px; padding: 10px 12px;
-      font-family: 'DM Sans', sans-serif; font-size: 14px;
-      color: var(--text-dark); background: var(--white);
-      outline: none; transition: border-color 0.2s;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--blue-mid); }
-    .form-group textarea { resize: vertical; min-height: 80px; }
-    .form-submit {
-      width: 100%;
-      background: var(--blue-dark); color: var(--white);
-      font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600;
-      padding: 13px; border-radius: var(--radius);
-      border: none; cursor: pointer; transition: all 0.2s;
-      margin-top: 0.5rem;
-    }
-    .form-submit:hover { background: var(--blue-mid); transform: translateY(-1px); }
-
-    .info-penting {
-      margin-top: 1.5rem; padding: 1rem 1.2rem;
-      background: #e8f1fb; border-radius: var(--radius);
-      border-left: 3px solid var(--blue-mid);
-    }
-    .info-penting .t { font-size: 13px; color: var(--blue-dark); font-weight: 600; margin-bottom: 4px; }
-    .info-penting .b { font-size: 13px; color: var(--text-mid); }
-
-    /* ── KONTAK ── */
-    #kontak { background: var(--blue-dark); }
-    #kontak .section-label { color: var(--gold-light); }
-    #kontak .section-title { color: var(--white); }
-    #kontak .section-desc { color: rgba(255,255,255,0.7); }
-    .kontak-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem;
-    }
-    .kontak-items { display: flex; flex-direction: column; gap: 1.2rem; }
-    .kontak-item { display: flex; gap: 1rem; align-items: flex-start; }
-    .kontak-icon {
-      width: 44px; height: 44px; min-width: 44px;
-      background: rgba(255,255,255,0.1); border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-    }
-    .kontak-item h4 { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 3px; }
-    .kontak-item p { font-size: 15px; color: var(--white); font-weight: 500; }
-    .kontak-item a { color: var(--gold-light); text-decoration: none; }
-    .kontak-map {
-      border-radius: var(--radius-lg); overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.15);
-      height: 280px;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: #082644; color: rgba(255,255,255,0.6);
-      text-align: center; padding: 1.5rem 2rem; font-size: 13px;
-    }
-    footer span { color: var(--gold-light); }
-
-    /* ── PENGUMUMAN ── */
-    #pengumuman { background: var(--cream); }
-    .pengumuman-list { display:flex; flex-direction:column; gap:1rem; }
-    .pengumuman-card { background:var(--white); border-radius:var(--radius-lg); padding:1.5rem 1.8rem; border:1px solid var(--cream-dark); border-left:4px solid var(--blue-mid); transition:all 0.2s; }
-    .pengumuman-card:hover { box-shadow:0 4px 20px rgba(0,0,0,0.07); }
-    .pengumuman-card.penting { border-left-color: var(--gold); }
-    .p-top { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:0.5rem; }
-    .p-title-wrap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-    .p-badge { display:inline-block; background:#e8f1fb; color:var(--blue-mid); font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; text-transform:uppercase; }
-    .p-title { font-size:17px; font-weight:600; color:var(--text-dark); }
-    .p-date { font-size:12px; color:var(--text-light); white-space:nowrap; }
-    .p-body { color:var(--text-mid); font-size:14px; line-height:1.7; }
-    .empty-state { text-align:center; padding:4rem 2rem; color:var(--text-light); }
-    .empty-state .empty-icon { font-size:48px; margin-bottom:1rem; display:block; }
-
-    /* ── LIGHTBOX ── */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 99999;
-    }
-    .lightbox img {
-      max-width: 90%;
-      max-height: 85vh;
-      border-radius: 14px;
-    }
-    .close-lightbox {
-      position: absolute;
-      top: 20px;
-      right: 30px;
-      font-size: 40px;
-      color: white;
-      cursor: pointer;
-    }
-    .lightbox-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255,255,255,0.2);
-      border: none;
-      color: white;
-      font-size: 30px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-    .lightbox-btn.prev { left: 20px; }
-    .lightbox-btn.next { right: 20px; }
-    .lightbox-counter {
-      position: absolute;
-      bottom: 24px;
-      left: 0; right: 0;
-      text-align: center;
-      color: rgba(255,255,255,0.8);
-      font-size: 14px;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .hero-stats { flex-direction: row; flex-wrap: wrap; }
-      .stat-card { flex: 1; min-width: 140px; }
-      .profil-grid, .ppdb-wrap, .kontak-grid { grid-template-columns: 1fr; }
-      .program-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .galeri-grid { grid-template-columns: 1fr 1fr; }
-      nav { padding: 0 1rem; }
-    }
-
-    /* scroll tidak tertutup navbar */
-    section { scroll-margin-top: 64px; }
-    .nav-logo img { height: 48px; width: auto; }
-    .nav-toggle { display: none; background: none; border: 0; cursor: pointer; color: var(--white); font-size: 28px; line-height: 1; padding: 4px 8px; }
-    @media (max-width: 768px) {
-      .nav-toggle { display: block; }
-      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; background: rgba(13,59,102,0.98); padding: 0.5rem 1rem 1rem; }
-      .nav-links.open { display: flex; }
-      .nav-links a { display: block; padding: 12px 14px; }
-      .nav-cta { text-align: center; margin-top: 6px; }
-    }
-    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 998; background: #25d366; color: #fff; text-decoration: none; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
-    .wa-float:hover { transform: scale(1.06); }
-    .lightbox img { touch-action: pan-y; }
-
-    /* parallax hero: lingkaran dekoratif bergerak lebih lambat dari scroll */
-    #beranda::before { transform: translate3d(0, calc(var(--py, 0) * 0.25px), 0); will-change: transform; }
-    #beranda::after  { transform: translate3d(0, calc(var(--py, 0) * -0.15px), 0); will-change: transform; }
-    .hero-inner { transform: translate3d(0, calc(var(--py, 0) * 0.06px), 0); }
-
-    /* pinned: cara pendaftaran menempel saat form di-scroll */
-    .ppdb-info { position: sticky; top: 88px; align-self: start; }
-    @media (max-width: 768px) { .ppdb-info { position: static; } }
-
+    /* Parallax / reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      #beranda::before, #beranda::after, .hero-inner { transform: none !important; }
+      .animate-float, .animate-float-delay, .animate-blob, .hero-enter, .hero-enter-delay { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
     }
-
-    /* menu lebih rapat karena item bertambah */
-    .nav-links a { padding: 8px 10px; }
-    .nav-cta { padding: 8px 16px !important; }
-
-    .beasiswa-box { margin-top: 1.5rem; padding: 1.2rem 1.4rem; background: #e8f1fb; border-left: 3px solid var(--blue-mid); border-radius: var(--radius); display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .beasiswa-box h4 { font-size: 15px; color: var(--blue-dark); margin-bottom: 2px; }
-    .beasiswa-box p { font-size: 14px; color: var(--text-mid); }
-    .beasiswa-box a { background: var(--blue-dark); color: var(--white); text-decoration: none; font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: var(--radius); }
-
-    /* ── FAQ ── */
-    #faq { background: var(--cream); }
-    .faq-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
-    .faq-list details { background: var(--white); border: 1px solid var(--cream-dark); border-radius: var(--radius); padding: 0 1.2rem; }
-    .faq-list summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 1rem 0; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-    .faq-list summary::-webkit-details-marker { display: none; }
-    .faq-list summary::after { content: '+'; color: var(--blue-mid); font-size: 20px; line-height: 1; }
-    .faq-list details[open] summary::after { content: '\2212'; }
-    .faq-list details p { padding: 0 0 1rem; color: var(--text-mid); font-size: 14px; line-height: 1.7; }
-
-    /* tampilan per halaman */
-    #pengumuman[data-kosong="1"] { display: none !important; }
-    .nav-links a.active { color: var(--gold-light); background: rgba(255,255,255,0.1); }
-
-    .faq-note { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--cream-dark); font-size: 13px; color: var(--text-mid); }
-
-    /* footer lengkap */
-    footer { text-align: left; padding: 3.5rem 2rem 1.5rem; font-size: 14px; }
-    .footer-inner { max-width: 900px; margin: 0 auto; }
-    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 2rem; }
-    footer h3 { font-family: 'Fraunces', serif; color: var(--white); font-size: 1.3rem; margin-bottom: 0.8rem; }
-    footer h4 { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.9rem; }
-    footer ul { list-style: none; }
-    footer li { margin-bottom: 0.55rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
-    footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
-    footer a:hover { color: var(--gold-light); }
-    .footer-brand p { color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 0.8rem; }
-    .footer-legal { font-size: 12px; color: rgba(255,255,255,0.5) !important; }
-    .footer-social { display: flex; align-items: center; gap: 12px; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12); }
-    .footer-social span { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
-    .footer-social a { border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 6px 16px; font-size: 13px; }
-    .footer-bottom { margin-top: 1.5rem; font-size: 12px; color: rgba(255,255,255,0.5); }
-    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
-
-    /* ringkasan beranda */
-    #ringkasan { background: var(--white); }
-    .home-block { margin-top: 3.5rem; }
-    .home-block:first-child { margin-top: 0; }
-    .home-block .program-grid { margin-top: 1.5rem; }
-    .more-link { display: inline-block; margin-top: 1.2rem; color: var(--blue-mid); font-weight: 600; font-size: 14px; text-decoration: none; }
-    .more-link:hover { text-decoration: underline; }
-    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 1.5rem; }
-    .why-item { background: var(--cream); border: 1px solid var(--cream-dark); border-radius: var(--radius-lg); padding: 1.4rem; }
-    .why-item span { font-size: 26px; }
-    .why-item h3 { font-size: 15px; margin: 0.6rem 0 4px; color: var(--text-dark); }
-    .why-item p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
-    .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 2rem; margin-top: 1.5rem; }
-    @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .why-grid, .steps-grid { grid-template-columns: 1fr; } }
-
-    /* tampilan lebih polos */
-    :root { --radius: 6px; --radius-lg: 8px; }
-    #beranda { background: var(--blue-dark); }
-    #beranda::before, #beranda::after { display: none; }
-    .hero-title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
-    .stat-card { background: none; border: 0; border-left: 2px solid rgba(255,255,255,0.3); border-radius: 0; padding: 0.2rem 0 0.2rem 1rem; }
-    .stat-num { font-size: 1.9rem; }
-    .section-label { display: none; }
-    .btn-primary:hover, .form-submit:hover, .wa-float:hover { transform: none; }
-    .prog-icon { background: none; color: var(--blue-mid); width: auto; height: auto; justify-content: flex-start; font-family: 'Fraunces', serif; font-size: 2.2rem; line-height: 1; margin-bottom: 0.6rem; }
-    .kontak-item h4 { text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
-    .why-item { background: none; border: 0; border-top: 2px solid var(--blue-mid); border-radius: 0; padding: 1rem 0 0; }
-    .why-item h3 { margin-top: 0; }
-    .beasiswa-box { border-radius: 0 var(--radius) var(--radius) 0; }
-
-    /* hero berfoto: ganti foto cukup dengan mengubah nama file di baris ini */
-    :root { --hero-foto: url('graduation1.jpeg'); }
-    #beranda {
-      background:
-        linear-gradient(90deg, rgba(8,38,68,0.92) 0%, rgba(13,59,102,0.78) 55%, rgba(13,59,102,0.55) 100%),
-        var(--hero-foto) center / cover no-repeat,
-        var(--blue-dark);
-    }
-    .foto-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; margin-top: 1.5rem; }
-    .foto-strip img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius); display: block; background: #eee; }
   </style>
 </head>
-<body>
+<body class="antialiased">
 
-<!-- NAVBAR -->
-<nav>
-  <a href="#beranda" class="nav-logo">
-    <img src="pkbm-Photoroom.png" alt="Logo PKBM Tjiliwoeng">
-    <span>PKBM Tjiliwoeng</span>
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-brand-navy text-white text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 sm:gap-6 truncate">
+        <a href="mailto:pkbmtjiliwoengs@gmail.com" class="flex items-center gap-1.5 hover:text-brand-orange transition">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-orange shrink-0"></i>
+          <span class="truncate">pkbmtjiliwoengs@gmail.com</span>
+        </a>
+        <a href="tel:+6282249001909" class="hidden sm:flex items-center gap-1.5 hover:text-brand-orange transition">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-orange shrink-0"></i>
+          <span>0822-4900-1909</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="hidden md:inline text-slate-300">Ikuti Kami:</span>
+        <a href="https://web.facebook.com/p/PKBM-Tjiliwoeng-100047680856071/?_rdc=1&amp;_rdr#" target="_blank" rel="noopener" class="hover:text-brand-orange transition" aria-label="Facebook PKBM Tjiliwoeng">
+          <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
+        </a>
+        <a href="https://www.instagram.com/homeschooling_tjiliwoeng/" target="_blank" rel="noopener" class="hover:text-brand-orange transition" aria-label="Instagram PKBM Tjiliwoeng">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+        </a>
+        <a href="https://www.youtube.com/@tjiliwoengchanel2538" target="_blank" rel="noopener" class="hover:text-brand-orange transition" aria-label="YouTube PKBM Tjiliwoeng">
+          <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-brand-soft border border-blue-100 flex items-center justify-center overflow-hidden shrink-0">
+          <img src="pkbm-Photoroom.png" alt="Logo PKBM Tjiliwoeng" class="w-9 h-9 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none" class="w-full h-full bg-brand-royal text-white items-center justify-center">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-brand-navy text-base sm:text-lg tracking-tight">Tjiliwoeng<span class="text-brand-orange">.</span></div>
+          <div class="text-[10px] font-medium text-slate-500 -mt-0.5 tracking-wide">PKBM</div>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="#beranda" class="nav-link text-brand-royal font-semibold transition">Beranda</a>
+        <a href="#program" class="nav-link hover:text-brand-royal transition">Program</a>
+        <a href="#profil" class="nav-link hover:text-brand-royal transition">Tentang Kami</a>
+        <a href="#galeri" class="nav-link hover:text-brand-royal transition">Galeri</a>
+        <a href="#berita" class="nav-link hover:text-brand-royal transition">Berita &amp; FAQ</a>
+        <a href="#kontak" class="nav-link hover:text-brand-royal transition">Kontak</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button type="button" onclick="openSearchModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-brand-soft text-slate-600 hover:text-brand-royal flex items-center justify-center transition" aria-label="Cari informasi PKBM">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="openDaftarModal()" class="bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-lg shadow-sm transition whitespace-nowrap">
+          Daftar Sekarang
+        </button>
+        <button type="button" id="navToggle" onclick="toggleMobileMenu()" class="lg:hidden w-9 h-9 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700" aria-label="Buka menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700">
+      <a href="#beranda" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg bg-brand-soft text-brand-royal font-semibold">Beranda</a>
+      <a href="#program" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Program Paket A, B, C</a>
+      <a href="#profil" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Tentang Kami</a>
+      <a href="#galeri" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Galeri Kegiatan</a>
+      <a href="#berita" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Berita &amp; FAQ</a>
+      <a href="#kontak" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-slate-50">Kontak &amp; Lokasi</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="hero-bg relative overflow-hidden pt-10 sm:pt-14 pb-12 lg:pb-16">
+    <div class="absolute top-12 left-8 w-20 h-20 dot-pattern-blue opacity-20 hidden lg:block"></div>
+    <div class="absolute bottom-16 left-1/2 w-24 h-16 dot-pattern opacity-40 hidden md:block"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-6 z-10 text-center lg:text-left hero-enter">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-blue-100 text-brand-royal text-xs font-bold tracking-wider uppercase shadow-sm mb-5">
+          <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
+          Terakreditasi A &bull; Kurikulum Merdeka
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-[48px] font-extrabold text-brand-navy leading-[1.15] tracking-tight mb-5">
+          Pendidikan Kesetaraan Bersama <span class="text-brand-royal">PKBM Tjiliwoeng</span>
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-7">
+          Melayani warga belajar Paket A (setara SD), Paket B (setara SMP), dan Paket C (setara SMA) di Tebet, Jakarta Selatan sejak tahun 2007. Pendaftaran dibuka sepanjang tahun.
+        </p>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+          <a href="#program" class="inline-flex items-center gap-2 bg-brand-royal hover:bg-brand-navy text-white font-semibold text-sm px-6 py-3 rounded-lg shadow-md transition">
+            <span>Jelajahi Program</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <button type="button" onclick="openVisiMisiModal()" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-brand-navy border border-slate-300 font-semibold text-sm px-6 py-3 rounded-lg shadow-sm transition">
+            <i data-lucide="play-circle" class="w-4 h-4 text-brand-orange"></i>
+            <span>Profil Sekolah</span>
+          </button>
+        </div>
+
+        <!-- Highlights -->
+        <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs font-medium text-slate-600">
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-royal"></i>
+            <span>Pendaftaran Sepanjang Tahun</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-royal"></i>
+            <span>Tersedia Program Beasiswa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual -->
+      <div class="lg:col-span-6 relative flex justify-center items-center min-h-[300px] sm:min-h-[380px] hero-enter-delay">
+        <!-- Decorative Blue Blob -->
+        <div class="hero-blob animate-blob bg-brand-blue/85 w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] absolute z-0"></div>
+        <div class="w-16 h-16 dot-pattern opacity-60 absolute top-6 right-6 z-0 hidden sm:block"></div>
+
+        <!-- Hero Photo Card (uses graduation1.jpeg from user repo) -->
+        <div class="relative z-10 w-full max-w-[420px] rounded-3xl overflow-hidden shadow-float border-4 border-white bg-white img-fallback-box aspect-[4/3]">
+          <img
+            src="graduation1.jpeg"
+            alt="Wisuda dan Kegiatan PKBM Tjiliwoeng"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none" class="w-full h-full flex-col items-center justify-center p-6 text-center text-brand-navy">
+            <div class="w-14 h-14 rounded-2xl bg-brand-royal text-white flex items-center justify-center mb-3 shadow-md">
+              <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+            </div>
+            <div class="font-extrabold text-lg">PKBM Tjiliwoeng</div>
+            <div class="text-xs text-slate-600 mt-1">Foto <code>graduation1.jpeg</code> akan tampil otomatis saat dibuka bersama folder aset website Anda.</div>
+          </div>
+        </div>
+
+        <!-- Floating Badge Left -->
+        <div class="animate-float absolute left-0 sm:left-4 bottom-2 sm:bottom-6 z-20 bg-white rounded-2xl shadow-float p-3 sm:p-3.5 border border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-brand-soft text-brand-royal flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-base sm:text-lg font-extrabold text-brand-navy leading-none">200+</div>
+              <div class="text-[11px] text-slate-500 font-medium mt-0.5">Peserta Didik Aktif</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Badge Right -->
+        <div class="animate-float-delay absolute right-0 sm:right-4 top-2 sm:top-8 z-20 bg-white rounded-2xl shadow-float p-3 sm:p-3.5 border border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-amber-100 text-brand-orange flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-base sm:text-lg font-extrabold text-brand-navy leading-none">100%</div>
+              <div class="text-[11px] text-slate-500 font-medium mt-0.5">Tingkat Kelulusan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- PROGRAM PENDIDIKAN (Paket A, B, C) -->
+  <section id="program" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Program Kami</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">Pilih Paket yang Sesuai</h2>
+        <p class="text-slate-500 text-sm sm:text-base mt-2">
+          Semua program pendidikan kesetaraan telah terakreditasi resmi dan ijazahnya diakui setara oleh pemerintah serta perguruan tinggi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal reveal-delay-1">
+        <!-- Paket A -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-float hover:-translate-y-1 transition overflow-hidden flex flex-col">
+          <div class="h-36 bg-blue-50 border-b border-blue-100 px-6 flex items-center justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-royal bg-white border border-blue-200 px-2.5 py-0.5 rounded-full mb-2">Setara SD</span>
+              <div class="text-xs font-medium text-slate-500">Pendidikan Dasar</div>
+            </div>
+            <div class="text-6xl font-extrabold text-brand-royal/20 tracking-tighter select-none leading-none">A</div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="font-extrabold text-brand-navy text-lg mb-2">Paket A (Setara SD)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Program pendidikan setara Sekolah Dasar untuk warga belajar yang belum tuntas pendidikan dasar 6 tahun.
+            </p>
+            <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-royal bg-brand-soft px-2.5 py-1 rounded-full">
+                <i data-lucide="user" class="w-3.5 h-3.5"></i> Usia 15+
+              </span>
+              <button type="button" onclick="pilihProgram('Paket A (Setara SD)')" class="text-xs font-bold text-brand-orange hover:text-brand-royal transition">
+                Daftar Paket A &rarr;
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Paket B -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-float hover:-translate-y-1 transition overflow-hidden flex flex-col">
+          <div class="h-36 bg-amber-50 border-b border-amber-100 px-6 flex items-center justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-white border border-amber-200 px-2.5 py-0.5 rounded-full mb-2">Setara SMP</span>
+              <div class="text-xs font-medium text-slate-500">Wajib Belajar 9 Tahun</div>
+            </div>
+            <div class="text-6xl font-extrabold text-brand-orange/25 tracking-tighter select-none leading-none">B</div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="font-extrabold text-brand-navy text-lg mb-2">Paket B (Setara SMP)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Program pendidikan setara Sekolah Menengah Pertama untuk meningkatkan kualitas wajib belajar 9 tahun.
+            </p>
+            <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">
+                <i data-lucide="user" class="w-3.5 h-3.5"></i> Usia 18+
+              </span>
+              <button type="button" onclick="pilihProgram('Paket B (Setara SMP)')" class="text-xs font-bold text-brand-orange hover:text-brand-royal transition">
+                Daftar Paket B &rarr;
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Paket C -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-float hover:-translate-y-1 transition overflow-hidden flex flex-col">
+          <div class="h-36 bg-slate-100 border-b border-slate-200 px-6 flex items-center justify-between">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-navy bg-white border border-slate-300 px-2.5 py-0.5 rounded-full mb-2">Setara SMA</span>
+              <div class="text-xs font-medium text-slate-500">Kerja &amp; Perguruan Tinggi</div>
+            </div>
+            <div class="text-6xl font-extrabold text-brand-navy/20 tracking-tighter select-none leading-none">C</div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="font-extrabold text-brand-navy text-lg mb-2">Paket C (Setara SMA)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Program pendidikan setara Sekolah Menengah Atas. Ijazah diakui setara oleh pemerintah dan perguruan tinggi.
+            </p>
+            <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-royal bg-brand-soft px-2.5 py-1 rounded-full">
+                <i data-lucide="user" class="w-3.5 h-3.5"></i> Usia 21+
+              </span>
+              <button type="button" onclick="pilihProgram('Paket C (Setara SMA)')" class="text-xs font-bold text-brand-orange hover:text-brand-royal transition">
+                Daftar Paket C &rarr;
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENGAPA KAMI + STATS BAR -->
+  <section class="py-14 sm:py-16 bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <div class="text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Keunggulan Kami</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy leading-tight">Mengapa Memilih PKBM Tjiliwoeng?</h2>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Lembaga pendidikan nonformal resmi di Tebet yang membantu masyarakat menuntaskan pendidikan dasar dan menengah secara fleksibel dan terjangkau.
+          </p>
+          <a href="#profil" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-royal hover:text-brand-orange mt-5 transition">
+            <span>Lihat Profil &amp; Legalitas Lengkap</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-card flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-brand-soft text-brand-royal flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-navy text-sm">Terakreditasi A</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Lembaga resmi dengan izin operasional No. 4206/2013 dan NPSN P2966611.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-card flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-brand-orange flex items-center justify-center shrink-0">
+              <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-navy text-sm">Berdiri Sejak 2007</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Melayani masyarakat Tebet dan sekitarnya selama hampir dua dekade.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-card flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center shrink-0">
+              <i data-lucide="monitor" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-navy text-sm">Lab Komputer</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Tersedia fasilitas komputer untuk menunjang kegiatan belajar dan asesmen.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-card flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="badge-percent" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-brand-navy text-sm">Program Beasiswa</h3>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pendaftaran dibuka sepanjang tahun dan tersedia program beasiswa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS BAR -->
+      <div class="reveal mt-12 bg-gradient-to-r from-brand-navy via-brand-royal to-blue-700 rounded-2xl shadow-lg px-6 py-7 sm:py-8 text-white">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-left">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold leading-none"><span class="count-up" data-target="200">200</span>+</div>
+              <div class="text-xs text-blue-100 mt-1">Peserta Didik Aktif</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold leading-none"><span id="tahunPengalaman">19</span>+</div>
+              <div class="text-xs text-blue-100 mt-1">Tahun Pengalaman</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold leading-none">A</div>
+              <div class="text-xs text-blue-100 mt-1">Akreditasi Resmi</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <i data-lucide="badge-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold leading-none"><span class="count-up" data-target="100">100</span>%</div>
+              <div class="text-xs text-blue-100 mt-1">Tingkat Kelulusan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL & LEGALITAS -->
+  <section id="profil" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Tentang Kami</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Profil &amp; Sejarah PKBM</h2>
+        <p class="text-slate-500 text-sm sm:text-base mt-2">
+          Mengenal lebih dekat lembaga pendidikan nonformal yang telah melayani masyarakat selama lebih dari satu dekade.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left: Sejarah + Visi Misi Tabs -->
+        <div class="lg:col-span-7 space-y-5">
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            PKBM Tjiliwoeng berdiri sejak tahun 2007 atas prakarsa tokoh-tokoh masyarakat yang peduli terhadap pendidikan. Berawal dari keprihatinan terhadap banyaknya warga yang putus sekolah, kami hadir sebagai solusi pendidikan alternatif yang terjangkau dan berkualitas.
+          </p>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Kami berkomitmen untuk memberikan layanan pendidikan yang setara dan berkualitas bagi seluruh lapisan masyarakat, tanpa memandang usia dan latar belakang sosial-ekonomi.
+          </p>
+
+          <div class="pt-2">
+            <button type="button" onclick="openVisiMisiModal()" class="inline-flex items-center gap-2 bg-brand-soft hover:bg-blue-100 text-brand-royal font-bold text-sm px-5 py-2.5 rounded-xl transition">
+              <i data-lucide="compass" class="w-4 h-4 text-brand-orange"></i>
+              <span>Lihat Visi &amp; Misi Lengkap</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Legalitas Cards -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+          <div class="bg-brand-soft/60 rounded-xl p-4 border border-blue-100 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-brand-royal text-white flex items-center justify-center shrink-0"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+            <div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Nama Lembaga</div><div class="text-sm font-bold text-brand-navy">PKBM Tjiliwoeng</div></div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-royal flex items-center justify-center shrink-0"><i data-lucide="file-check-2" class="w-5 h-5"></i></div>
+            <div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Nomor Izin Operasional</div><div class="text-sm font-bold text-brand-navy">No. 4206/2013</div></div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-brand-royal flex items-center justify-center shrink-0"><i data-lucide="hash" class="w-5 h-5"></i></div>
+            <div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">NPSN</div><div class="text-sm font-bold text-brand-navy">P2966611</div></div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-amber-50 text-brand-orange flex items-center justify-center shrink-0"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+            <div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Kepala Sekolah</div><div class="text-sm font-bold text-brand-navy">Yaya Wahyudin, M.Sos.</div></div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i data-lucide="award" class="w-5 h-5"></i></div>
+            <div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Akreditasi</div><div class="text-sm font-bold text-brand-navy">A (Sangat Baik)</div></div>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"><i data-lucide="calendar" class="w-5 h-5"></i></div>
+            <div><div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tahun Berdiri</div><div class="text-sm font-bold text-brand-navy">05 November 2007</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI KEGIATAN -->
+  <section id="galeri" class="py-16 sm:py-20 bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Foto Kegiatan</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Galeri Kami</h2>
+          <p class="text-slate-500 text-sm mt-1">Klik salah satu album untuk melihat seluruh dokumentasi kegiatan.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 reveal">
+        <button type="button" onclick="openLightbox('belajar', 0)" class="group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] lg:aspect-[3/4] img-fallback-box text-left">
+          <img src="belajar1.jpeg" alt="Kegiatan Belajar" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none" class="w-full h-full items-center justify-center text-brand-royal/50"><i data-lucide="book-open" class="w-10 h-10"></i></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/20 to-transparent flex flex-col justify-end p-4">
+            <span class="text-white font-bold text-sm">Kegiatan Belajar</span>
+            <span class="text-blue-100 text-[11px]">3 Foto</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox('keterampilan', 0)" class="group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] lg:aspect-[3/4] img-fallback-box text-left">
+          <img src="kegiatan1.jpeg" alt="Keterampilan" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none" class="w-full h-full items-center justify-center text-brand-orange/50"><i data-lucide="sparkles" class="w-10 h-10"></i></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/20 to-transparent flex flex-col justify-end p-4">
+            <span class="text-white font-bold text-sm">Keterampilan</span>
+            <span class="text-blue-100 text-[11px]">2 Foto</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox('aktivitas', 0)" class="group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] lg:aspect-[3/4] img-fallback-box text-left">
+          <img src="kegiatan3.jpeg" alt="Aktivitas" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none" class="w-full h-full items-center justify-center text-emerald-600/50"><i data-lucide="users" class="w-10 h-10"></i></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/20 to-transparent flex flex-col justify-end p-4">
+            <span class="text-white font-bold text-sm">Aktivitas</span>
+            <span class="text-blue-100 text-[11px]">3 Foto</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox('wisuda', 0)" class="group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] lg:aspect-[3/4] img-fallback-box text-left">
+          <img src="graduation1.jpeg" alt="Wisuda" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none" class="w-full h-full items-center justify-center text-brand-royal/50"><i data-lucide="graduation-cap" class="w-10 h-10"></i></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/20 to-transparent flex flex-col justify-end p-4">
+            <span class="text-white font-bold text-sm">Wisuda</span>
+            <span class="text-blue-100 text-[11px]">4 Foto</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox('komputer', 0)" class="group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] lg:aspect-[3/4] img-fallback-box text-left sm:col-span-2 lg:col-span-1">
+          <img src="lab-komputer.jpeg" alt="Lab Komputer" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none" class="w-full h-full items-center justify-center text-indigo-600/50"><i data-lucide="monitor" class="w-10 h-10"></i></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/20 to-transparent flex flex-col justify-end p-4">
+            <span class="text-white font-bold text-sm">Lab Komputer</span>
+            <span class="text-blue-100 text-[11px]">1 Foto</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GABUNGAN: SOROTAN / PENGUMUMAN, BERITA SEKOLAH & FAQ (3 KOLOM) -->
+  <section id="berita" class="py-16 sm:py-20 bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Pengumuman dinamis dari Google Sheet (muncul rapi di atas jika ada data) -->
+      <div id="pengumuman" class="mb-10" style="display:none;">
+        <div id="pengumuman-list" class="space-y-3.5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Kolom Kiri: Sorotan / Komitmen PKBM (carousel gaya testimoni) -->
+        <div class="lg:col-span-3 flex flex-col reveal">
+          <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy mb-5">Kata Siswa &amp; Alumni</h2>
+          <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100 flex flex-col justify-between min-h-[220px]">
+            <div>
+              <div class="text-brand-royal mb-3">
+                <i data-lucide="quote" class="w-7 h-7 opacity-30"></i>
+              </div>
+              <p id="highlightQuote" class="text-xs sm:text-sm text-slate-600 leading-relaxed min-h-[64px]"></p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100">
+              <div class="flex items-center gap-3">
+                <div id="highlightAvatar" class="w-10 h-10 rounded-full bg-brand-royal text-white font-bold text-sm flex items-center justify-center shrink-0"></div>
+                <div class="min-w-0">
+                  <div id="highlightName" class="font-bold text-brand-navy text-xs sm:text-sm truncate"></div>
+                  <div id="highlightRole" class="text-[11px] text-slate-500 truncate"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <div id="highlightDots" class="flex items-center gap-1.5"></div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="changeHighlight(-1)" class="w-7 h-7 rounded-full border border-slate-200 hover:bg-brand-soft hover:text-brand-royal flex items-center justify-center transition" aria-label="Testimoni sebelumnya">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" onclick="changeHighlight(1)" class="w-7 h-7 rounded-full border border-slate-200 hover:bg-brand-soft hover:text-brand-royal flex items-center justify-center transition" aria-label="Testimoni berikutnya">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Tengah: Berita Sekolah (3 kartu sejajar) -->
+        <div class="lg:col-span-5 reveal reveal-delay-1">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy">Berita Sekolah</h2>
+            <a href="#galeri" class="text-xs font-semibold text-brand-royal hover:underline">Lihat Galeri</a>
+          </div>
+          <div id="newsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Kolom Kanan: Pertanyaan Umum (FAQ) -->
+        <div id="faq" class="lg:col-span-4 scroll-mt-24 reveal reveal-delay-2">
+          <h2 class="text-lg sm:text-xl font-extrabold text-brand-navy mb-5">Pertanyaan Umum (FAQ)</h2>
+          <div id="faqList" class="space-y-3"></div>
+          <p class="mt-4 text-[11px] text-slate-500">
+            Regulasi pendidikan kesetaraan dapat berubah sewaktu-waktu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEASISWA / WHATSAPP CTA BANNER -->
+  <section class="py-12 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-r from-brand-navy via-brand-royal to-blue-700 rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">Tanya Biaya Pendidikan &amp; Beasiswa</h3>
+          <p class="text-xs sm:text-sm text-blue-100 mt-1">Hubungi admin PKBM Tjiliwoeng langsung melalui WhatsApp untuk informasi lengkap.</p>
+        </div>
+        <a href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition whitespace-nowrap">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Hubungi via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK & LOKASI -->
+  <section id="kontak" class="py-16 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Hubungi Kami</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Kontak &amp; Lokasi</h2>
+        <p class="text-slate-500 text-sm sm:text-base mt-2">Kunjungi sekretariat kami langsung di Tebet atau hubungi saluran resmi berikut.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-royal flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Alamat</div>
+              <p class="text-sm font-semibold text-brand-navy mt-0.5 leading-snug">
+                Jl. Manggarai Utara 2 No.15, RT.9/RW.1, Manggarai, Kec. Tebet, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12850
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-royal flex items-center justify-center shrink-0">
+              <i data-lucide="phone-call" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Telepon / WhatsApp</div>
+              <a href="tel:+6282249001909" class="text-sm font-bold text-brand-royal hover:text-brand-orange transition">0822-4900-1909</a>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-royal flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Email</div>
+              <a href="mailto:pkbmtjiliwoengs@gmail.com" class="text-sm font-bold text-brand-royal hover:text-brand-orange transition break-all">pkbmtjiliwoengs@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-card flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-brand-soft text-brand-royal flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Jam Operasional</div>
+              <p class="text-sm font-semibold text-brand-navy mt-0.5">Senin – Sabtu: 08.00 – 17.00<br/>Minggu: Tutup</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="relative flex-1 rounded-2xl overflow-hidden shadow-card border border-slate-200 bg-white h-[340px] lg:h-auto min-h-[340px]">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.39187746659!2d106.8558665!3d-6.211936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f50e649897b7%3A0x3edfa69e5d734434!2sHOMESCHOOLING%20PKBM%20TJILIWOENG!5e0!3m2!1sid!2sid!4v1778833854269!5m2!1sid!2sid"
+              class="absolute inset-0 w-full h-full border-0"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Peta Lokasi PKBM Tjiliwoeng">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-navy text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <!-- Brand + Circular Social Icons -->
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center overflow-hidden shrink-0">
+              <img src="pkbm-Photoroom.png" alt="Logo PKBM Tjiliwoeng" class="w-8 h-8 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div style="display:none" class="w-full h-full bg-brand-royal text-white items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-lg">Tjiliwoeng<span class="text-brand-orange">.</span></div>
+              <div class="text-[10px] text-slate-400">PKBM Tjiliwoeng &bull; Jakarta Selatan</div>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400 mb-5 max-w-xs">
+            Pendidikan kesetaraan Paket A, B, dan C di Tebet, Jakarta Selatan.
+          </p>
+          <div class="flex items-center gap-2.5">
+            <a href="https://web.facebook.com/p/PKBM-Tjiliwoeng-100047680856071/?_rdc=1&amp;_rdr#" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-orange text-white flex items-center justify-center transition" aria-label="Facebook PKBM Tjiliwoeng">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.instagram.com/homeschooling_tjiliwoeng/" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-orange text-white flex items-center justify-center transition" aria-label="Instagram PKBM Tjiliwoeng">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.youtube.com/@tjiliwoengchanel2538" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-orange text-white flex items-center justify-center transition" aria-label="YouTube PKBM Tjiliwoeng">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tautan Cepat -->
+        <div class="lg:col-span-3 lg:pl-6">
+          <h4 class="text-white font-bold text-sm mb-4">Tautan Cepat</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#beranda" class="hover:text-white transition">Beranda</a></li>
+            <li><a href="#profil" class="hover:text-white transition">Profil &amp; Legalitas</a></li>
+            <li><a href="#galeri" class="hover:text-white transition">Galeri Kegiatan</a></li>
+            <li><a href="#berita" class="hover:text-white transition">Berita Terbaru</a></li>
+            <li><a href="#kontak" class="hover:text-white transition">Kontak &amp; Lokasi</a></li>
+          </ul>
+        </div>
+
+        <!-- Program -->
+        <div class="lg:col-span-3">
+          <h4 class="text-white font-bold text-sm mb-4">Program</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><button type="button" onclick="pilihProgram('Paket A (Setara SD)')" class="hover:text-white transition">Paket A (Setara SD)</button></li>
+            <li><button type="button" onclick="pilihProgram('Paket B (Setara SMP)')" class="hover:text-white transition">Paket B (Setara SMP)</button></li>
+            <li><button type="button" onclick="pilihProgram('Paket C (Setara SMA)')" class="hover:text-white transition">Paket C (Setara SMA)</button></li>
+            <li><button type="button" onclick="openDaftarModal()" class="text-brand-orange hover:underline font-semibold">Pendaftaran Online</button></li>
+          </ul>
+        </div>
+
+        <!-- Bantuan -->
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-bold text-sm mb-4">Bantuan</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#faq" class="hover:text-white transition">Pusat FAQ</a></li>
+            <li><button type="button" onclick="openVisiMisiModal()" class="hover:text-white transition">Visi &amp; Misi</button></li>
+            <li><a href="https://wa.me/6282249001909" target="_blank" rel="noopener" class="hover:text-white transition">Hubungi WhatsApp</a></li>
+            <li><a href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya%20tentang%20beasiswa" target="_blank" rel="noopener" class="hover:text-white transition">Info Beasiswa</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div>&copy; <span id="tahunSekarang">2026</span> PKBM Tjiliwoeng. Hak cipta dilindungi.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat WhatsApp"
+    class="fixed right-5 bottom-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1fb958] text-white shadow-xl flex items-center justify-center transition hover:scale-105"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.5-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.7.700-1 1.500-1 2.400.1 1 .5 2 1.200 2.900 1.300 1.700 3 3 5 3.600.8.300 1.600.4 2.200.2.700-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200l-.5-.3z"/>
+    </svg>
   </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#beranda">Beranda</a></li>
-    <li><a href="#profil">Profil</a></li>
-    <li><a href="#program">Program</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#galeri">Galeri</a></li>
-    <li><a href="#kontak">Kontak</a></li>
-    <li><a href="#pendaftaran" class="nav-cta">Daftar Sekarang</a></li>
-  </ul>
-</nav>
 
-<a class="wa-float" href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.5-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.7.700-1 1.500-1 2.400.1 1 .5 2 1.200 2.900 1.300 1.700 3 3 5 3.600.8.300 1.600.4 2.200.2.700-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200l-.5-.3z"/></svg></a>
-
-<!-- HERO -->
-<section id="beranda">
-  <div class="hero-inner">
-    <div class="hero-content">
-      <h1 class="hero-title">
-        Pendidikan kesetaraan Paket A, B, dan C di Tebet, Jakarta Selatan
-      </h1>
-      <p class="hero-desc">
-        PKBM Tjiliwoeng melayani warga belajar sejak 2007. Ijazah setara SD, SMP, dan SMA.
-      </p>
-      <div class="hero-btns">
-        <a href="#pendaftaran" class="btn-primary">Daftar Sekarang</a>
-        <a href="#profil" class="btn-outline">Pelajari Lebih Lanjut</a>
-      </div>
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 lightbox-backdrop flex items-center justify-center p-4" onclick="if (event.target === this) closeLightbox()">
+    <button type="button" onclick="closeLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition" aria-label="Tutup galeri">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <button type="button" id="lbPrev" onclick="changeSlide(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition" aria-label="Foto sebelumnya">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="lightbox-img max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain bg-slate-900/40" />
+      <div id="lightbox-caption" class="text-white text-sm font-semibold mt-4"></div>
+      <div id="lightbox-counter" class="text-slate-300 text-xs mt-1"></div>
     </div>
-    <div class="hero-stats">
-      <div class="stat-card">
-        <div class="stat-num">200+</div>
-        <div class="stat-label">Peserta Didik Aktif</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="tahunPengalaman">19</div>
-        <div class="stat-label">Tahun Pengalaman</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">100%</div>
-        <div class="stat-label">Tingkat Kelulusan</div>
-      </div>
+    <button type="button" id="lbNext" onclick="changeSlide(1)" class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition" aria-label="Foto berikutnya">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- MODAL DETAIL BERITA -->
+  <div id="newsModal" class="hidden fixed inset-0 z-50 lightbox-backdrop flex items-center justify-center p-4" onclick="if (event.target === this) closeNewsModal()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden relative max-h-[90vh] flex flex-col">
+      <button type="button" onclick="closeNewsModal()" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 flex items-center justify-center shadow" aria-label="Tutup berita">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="newsModalBody" class="overflow-y-auto"></div>
     </div>
   </div>
-</section>
 
-<!-- PENGUMUMAN -->
-<section id="pengumuman" data-kosong="1">
-  <div class="section-inner">
-    <p class="section-label">Info Terkini</p>
-    <h2 class="section-title">Pengumuman</h2>
-    <p class="section-desc">Informasi dan pengumuman terbaru dari PKBM Tjiliwoeng.</p>
-    <div class="pengumuman-list" id="pengumuman-list" style="margin-top:2rem;"></div>
-  </div>
-</section>
+  <!-- MODAL PENDAFTARAN ONLINE (muncul saat klik tombol Daftar Sekarang / Daftar Paket) -->
+  <div id="daftarModal" class="hidden fixed inset-0 z-50 lightbox-backdrop flex items-center justify-center p-4" onclick="if (event.target === this) closeDaftarModal()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full relative max-h-[92vh] overflow-y-auto p-6 sm:p-7">
+      <button type="button" onclick="closeDaftarModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition" aria-label="Tutup formulir">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
 
-<!-- RINGKASAN BERANDA -->
-<section id="ringkasan">
-  <div class="section-inner">
-
-    <div class="home-block">
-      <h2 class="section-title">Suasana Belajar</h2>
-      <div class="foto-strip">
-        <img src="belajar1.jpeg" alt="Kegiatan belajar di PKBM Tjiliwoeng" loading="lazy">
-        <img src="kegiatan3.jpeg" alt="Aktivitas peserta didik" loading="lazy">
-        <img src="lab-komputer.jpeg" alt="Lab komputer PKBM Tjiliwoeng" loading="lazy">
-      </div>
-      <a href="#galeri" class="more-link">Lihat semua foto →</a>
-    </div>
-
-    <div class="home-block">
-      <p class="section-label">Program Kami</p>
-      <h2 class="section-title">Pilih Paket yang Sesuai</h2>
-      <div class="program-grid">
-        <div class="program-card">
-          <div class="prog-icon">A</div>
-          <h3>Paket A</h3>
-          <p>Setara SD, untuk yang belum menuntaskan pendidikan dasar.</p>
+      <div class="flex items-center gap-3 pb-4 mb-4 border-b border-slate-100">
+        <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand-royal flex items-center justify-center shrink-0">
+          <i data-lucide="file-text" class="w-5 h-5"></i>
         </div>
-        <div class="program-card">
-          <div class="prog-icon">B</div>
-          <h3>Paket B</h3>
-          <p>Setara SMP, untuk meningkatkan kualitas wajib belajar 9 tahun.</p>
-        </div>
-        <div class="program-card">
-          <div class="prog-icon">C</div>
-          <h3>Paket C</h3>
-          <p>Setara SMA, ijazah diakui untuk melanjutkan kuliah dan bekerja.</p>
+        <div>
+          <h3 class="font-extrabold text-brand-navy text-lg">Formulir Pendaftaran Online</h3>
+          <p class="text-xs text-slate-500">Data tersimpan ke Google Sheet &amp; terkirim ke WhatsApp</p>
         </div>
       </div>
-      <a href="#program" class="more-link">Lihat semua program →</a>
-    </div>
 
-    <div class="beasiswa-box home-block">
-      <div>
-        <h4>Informasi Pendaftaran</h4>
-        <p>Hubungi kami untuk informasi lebih lanjut mengenai biaya pendidikan dan program beasiswa.</p>
+      <!-- Ringkasan 4 Langkah -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5 text-[11px]">
+        <div class="bg-brand-soft/70 rounded-lg p-2 text-center"><div class="font-extrabold text-brand-royal">1. Isi Form</div><div class="text-slate-500">Data diri</div></div>
+        <div class="bg-brand-soft/70 rounded-lg p-2 text-center"><div class="font-extrabold text-brand-royal">2. Kirim WA</div><div class="text-slate-500">Otomatis</div></div>
+        <div class="bg-brand-soft/70 rounded-lg p-2 text-center"><div class="font-extrabold text-brand-royal">3. Bawa Berkas</div><div class="text-slate-500">KTP &amp; Ijazah</div></div>
+        <div class="bg-amber-50 rounded-lg p-2 text-center"><div class="font-extrabold text-brand-orange">4. Mulai</div><div class="text-slate-500">Belajar</div></div>
       </div>
-      <a href="https://wa.me/6282249001909?text=Halo%20PKBM%20Tjiliwoeng%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran" target="_blank" rel="noopener">Hubungi Kami</a>
-    </div>
 
-    <div class="home-block">
-      <p class="section-label">Mengapa Kami</p>
-      <h2 class="section-title">Mengapa Memilih PKBM Tjiliwoeng</h2>
-      <div class="why-grid">
-        <div class="why-item"><h3>Terakreditasi A</h3><p>Lembaga resmi dengan izin operasional No. 4206/2013.</p></div>
-        <div class="why-item"><h3>Sejak 2007</h3><p>Melayani masyarakat Tebet dan sekitarnya.</p></div>
-        <div class="why-item"><h3>Lab Komputer</h3><p>Fasilitas komputer untuk menunjang belajar.</p></div>
-        <div class="why-item"><h3>Beasiswa</h3><p>Pendaftaran dibuka sepanjang tahun, tersedia program beasiswa.</p></div>
-      </div>
-    </div>
+      <form onsubmit="handleSubmitForm(event)" class="space-y-3.5">
+        <div style="position:absolute;left:-9999px;" aria-hidden="true">
+          <label>Jangan diisi <input type="text" id="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
 
-    <div class="home-block">
-      <p class="section-label">Cara Daftar</p>
-      <h2 class="section-title">Daftar dalam 4 Langkah</h2>
-      <div class="steps-grid">
-        <div class="ppdb-step"><div class="step-num">1</div><p><strong>Isi formulir</strong> online dengan data lengkap.</p></div>
-        <div class="ppdb-step"><div class="step-num">2</div><p><strong>Kirim lewat WhatsApp</strong> yang terbuka otomatis.</p></div>
-        <div class="ppdb-step"><div class="step-num">3</div><p><strong>Datang ke sekretariat</strong> membawa KTP, ijazah terakhir, dan pas foto 3×4.</p></div>
-        <div class="ppdb-step"><div class="step-num">4</div><p><strong>Registrasi ulang</strong> dan mulai belajar.</p></div>
-      </div>
-      <a href="#pendaftaran" class="btn-primary" style="margin-top:1rem;">Daftar Sekarang</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROFIL -->
-<section id="profil">
-  <div class="section-inner">
-    <p class="section-label">Tentang Kami</p>
-    <h2 class="section-title">Profil & Sejarah PKBM</h2>
-    <p class="section-desc">Mengenal lebih dekat lembaga pendidikan nonformal yang telah melayani masyarakat selama lebih dari satu dekade.</p>
-
-    <div class="profil-grid">
-      <div class="profil-text">
-        <p>
-          PKBM Tjiliwoeng berdiri sejak tahun 2007 atas prakarsa tokoh-tokoh masyarakat yang peduli terhadap pendidikan. Berawal dari keprihatinan terhadap banyaknya warga yang putus sekolah, kami hadir sebagai solusi pendidikan alternatif yang terjangkau dan berkualitas.
-        </p>
-        <p>
-          Kami berkomitmen untuk memberikan layanan pendidikan yang setara dan berkualitas bagi seluruh lapisan masyarakat, tanpa memandang usia dan latar belakang sosial-ekonomi.
-        </p>
-        <div class="visi-misi">
-          <div class="vm-item">
-            <h4>Visi</h4>
-            <ul>
-              <li>Meningkatkan kualitas pengembangan PKBM dalam melayani pendidikan sepanjang hayat melalui Pendidikan Non Formal.</li>
-              <li>Meningkatkan kualitas layanan Pendidikan Non Formal terhadap peserta didik agar mampu bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan ke jenjang pendidikan berikutnya.</li>
-              <li>Meningkatkan kualitas sarana prasarana dalam proses pembelajaran.</li>
-              <li>Meningkatkan kualitas SDM melalui Diklat, Workshop, Lokakarya, baik yang diselenggarakan oleh pemerintah maupun swasta.</li>
-              <li>Meningkatkan kualitas kompetensi peserta didik melalui layanan pendidikan non formal, mampu bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan pendidikan ke jenjang berikutnya.</li>
-              <li>Meningkatkan kesejahteraan SDM agar dalam proses pembelajaran dapat tercapai hasil yang optimal.</li>
-              <li>Melayani masyarakat yang memerlukan pendidikan sepanjang hayat melalui satuan pendidikan non formal PKBM Tjiliwoeng, Kecamatan Tebet, Kota Adm. Jakarta Selatan.</li>
-            </ul>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="nama">Nama Lengkap *</label>
+            <input type="text" id="nama" required placeholder="Nama sesuai KTP" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
           </div>
-          <div class="vm-item">
-            <h4>Misi</h4>
-            <ul>
-              <li>Terpenuhinya kualitas PKBM dalam melayani pendidikan sepanjang hayat melalui pendidikan non formal.</li>
-              <li>Terpenuhinya kualitas kompetensi peserta didik melalui layanan pendidikan non formal, untuk bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan pendidikan ke jenjang berikutnya.</li>
-              <li>Terpenuhinya kualitas sarana dan prasarana dalam proses pembelajaran.</li>
-              <li>Terpenuhinya kualitas SDM melalui Diklat, Workshop, Lokakarya, baik yang diselenggarakan oleh pemerintah maupun swasta.</li>
-              <li>Terpenuhinya kualitas kompetensi peserta didik melalui layanan pendidikan non formal, mampu bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan pendidikan ke jenjang berikutnya.</li>
-              <li>Terpenuhinya kesejahteraan SDM agar dalam proses pembelajaran dapat tercapai hasil yang optimal.</li>
-              <li>Terpenuhinya masyarakat yang memerlukan pendidikan sepanjang hayat melalui satuan pendidikan non formal PKBM Tjiliwoeng, Kecamatan Tebet, Kota Adm. Jakarta Selatan.</li>
-            </ul>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="tgl_lahir">Tanggal Lahir</label>
+            <input type="date" id="tgl_lahir" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
           </div>
         </div>
-      </div>
-      <div class="profil-info">
-        <div class="info-card">
-          <h4>Nama Lembaga</h4>
-          <p>PKBM Tjiliwoeng</p>
-        </div>
-        <div class="info-card">
-          <h4>Nomor Izin Operasional</h4>
-          <p>No. 4206/2013</p>
-        </div>
-        <div class="info-card">
-          <h4>NPSN</h4>
-          <p>P2966611</p>
-        </div>
-        <div class="info-card">
-          <h4>Kepala Sekolah</h4>
-          <p>Yaya Wahyudin, M.Sos.</p>
-        </div>
-        <div class="info-card">
-          <h4>Akreditasi</h4>
-          <p>A</p>
-        </div>
-        <div class="info-card">
-          <h4>Tahun Berdiri</h4>
-          <p>05 November 2007</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- PROGRAM -->
-<section id="program">
-  <div class="section-inner">
-    <p class="section-label">Program Kami</p>
-    <h2 class="section-title">Program Pendidikan</h2>
-    <p class="section-desc">Pilih program yang sesuai dengan kebutuhan dan kondisi Anda. Semua program telah terakreditasi oleh Kemendikbudristek.</p>
-
-    <div class="program-grid">
-      <div class="program-card">
-        <div class="prog-icon">A</div>
-        <h3>Paket A (Setara SD)</h3>
-        <p>Program pendidikan setara Sekolah Dasar untuk warga belajar yang belum tuntas pendidikan dasar 6 tahun.</p>
-        <span class="prog-tag">Usia 15+</span>
-      </div>
-      <div class="program-card">
-        <div class="prog-icon">B</div>
-        <h3>Paket B (Setara SMP)</h3>
-        <p>Program pendidikan setara Sekolah Menengah Pertama untuk meningkatkan kualitas wajib belajar 9 tahun.</p>
-        <span class="prog-tag">Usia 18+</span>
-      </div>
-      <div class="program-card">
-        <div class="prog-icon">C</div>
-        <h3>Paket C (Setara SMA)</h3>
-        <p>Program pendidikan setara Sekolah Menengah Atas. Ijazah diakui setara oleh pemerintah dan perguruan tinggi.</p>
-        <span class="prog-tag">Usia 21+</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-  <div class="section-inner">
-    <p class="section-label">Pertanyaan Umum</p>
-    <h2 class="section-title">FAQ</h2>
-    <p class="section-desc">Jawaban untuk pertanyaan yang sering diajukan calon peserta.</p>
-    <div class="faq-list">
-      <details open><summary>Apakah ijazah dari PKBM Tjiliwoeng diakui negara?</summary><p>Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan.</p></details>
-      <details><summary>Bagaimana cara mengetahui biaya pendidikan?</summary><p>Silakan hubungi PKBM Tjiliwoeng melalui WhatsApp di 0822-4900-1909 untuk memperoleh informasi biaya pendidikan.</p></details>
-      <details><summary>Apakah ada program beasiswa?</summary><p>Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya.</p></details>
-      <details><summary>Bagaimana cara mendaftar?</summary><p>Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang.</p></details>
-      <details><summary>Dokumen apa yang harus dibawa?</summary><p>Fotokopi KTP, ijazah terakhir, dan pas foto 3×4.</p></details>
-      <details><summary>Kapan pendaftaran dibuka?</summary><p>Pendaftaran dibuka sepanjang tahun.</p></details>
-      <details><summary>Di mana lokasi dan jam operasional sekretariat?</summary><p>Jl. Manggarai Utara 2 No.15, Manggarai, Tebet, Jakarta Selatan. Buka Senin sampai Sabtu pukul 08.00 sampai 17.00, hari Minggu tutup.</p></details>
-    </div>
-    <p class="faq-note">Regulasi pendidikan kesetaraan dapat berubah. Informasi di halaman ini dapat diperbarui sewaktu-waktu.</p>
-  </div>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apakah ijazah dari PKBM Tjiliwoeng diakui negara?", "acceptedAnswer": {"@type": "Answer", "text": "Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan."}}, {"@type": "Question", "name": "Bagaimana cara mengetahui biaya pendidikan?", "acceptedAnswer": {"@type": "Answer", "text": "Silakan hubungi PKBM Tjiliwoeng melalui WhatsApp di 0822-4900-1909 untuk memperoleh informasi biaya pendidikan."}}, {"@type": "Question", "name": "Apakah ada program beasiswa?", "acceptedAnswer": {"@type": "Answer", "text": "Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya."}}, {"@type": "Question", "name": "Bagaimana cara mendaftar?", "acceptedAnswer": {"@type": "Answer", "text": "Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang."}}, {"@type": "Question", "name": "Dokumen apa yang harus dibawa?", "acceptedAnswer": {"@type": "Answer", "text": "Fotokopi KTP, ijazah terakhir, dan pas foto 3×4."}}, {"@type": "Question", "name": "Kapan pendaftaran dibuka?", "acceptedAnswer": {"@type": "Answer", "text": "Pendaftaran dibuka sepanjang tahun."}}, {"@type": "Question", "name": "Di mana lokasi dan jam operasional sekretariat?", "acceptedAnswer": {"@type": "Answer", "text": "Jl. Manggarai Utara 2 No.15, Manggarai, Tebet, Jakarta Selatan. Buka Senin sampai Sabtu pukul 08.00 sampai 17.00, hari Minggu tutup."}}]}</script>
-</section>
-
-<!-- GALERI -->
-<section id="galeri">
-  <div class="section-inner">
-    <p class="section-label">Foto Kegiatan</p>
-    <h2 class="section-title">Galeri Kami</h2>
-    <p class="section-desc">Sekilas kegiatan belajar mengajar dan berbagai aktivitas di PKBM Tjiliwoeng.</p>
-
-    <div class="galeri-grid">
-
-      <!-- BELAJAR -->
-      <div class="galeri-item" onclick="openLightbox('belajar', 0)">
-        <img src="belajar1.jpeg" alt="Kegiatan Belajar" loading="lazy">
-        <div class="galeri-overlay"><span>Kegiatan Belajar</span></div>
-      </div>
-
-      <!-- KETERAMPILAN -->
-      <div class="galeri-item" onclick="openLightbox('keterampilan', 0)">
-        <img src="kegiatan1.jpeg" alt="Keterampilan" loading="lazy">
-        <div class="galeri-overlay"><span>Keterampilan</span></div>
-      </div>
-
-      <!-- AKTIVITAS -->
-      <div class="galeri-item" onclick="openLightbox('aktivitas', 0)">
-        <img src="kegiatan3.jpeg" alt="Aktivitas" loading="lazy">
-        <div class="galeri-overlay"><span>Aktivitas</span></div>
-      </div>
-
-      <!-- WISUDA -->
-      <div class="galeri-item" onclick="openLightbox('wisuda', 0)">
-        <img src="graduation1.jpeg" alt="Wisuda" loading="lazy">
-        <div class="galeri-overlay"><span>Wisuda</span></div>
-      </div>
-
-      <!-- KOMPUTER -->
-      <div class="galeri-item" onclick="openLightbox('komputer', 0)">
-        <img src="lab-komputer.jpeg" alt="Lab Komputer" loading="lazy">
-        <div class="galeri-overlay"><span>Lab Komputer</span></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PENDAFTARAN -->
-<section id="pendaftaran">
-  <div class="section-inner">
-    <p class="section-label">Penerimaan Peserta Baru</p>
-    <h2 class="section-title">Pendaftaran Online</h2>
-    <p class="section-desc">Daftarkan diri Anda sekarang. Proses mudah dan cepat.</p>
-
-    <div class="ppdb-wrap">
-      <div class="ppdb-info">
-        <h3>Cara Pendaftaran</h3>
-        <div class="ppdb-step">
-          <div class="step-num">1</div>
-          <p><strong>Isi formulir online</strong> di samping ini dengan data diri yang lengkap dan benar.</p>
-        </div>
-        <div class="ppdb-step">
-          <div class="step-num">2</div>
-          <p><strong>Klik Kirim</strong> — WhatsApp akan terbuka otomatis dengan data pendaftaran Anda.</p>
-        </div>
-        <div class="ppdb-step">
-          <div class="step-num">3</div>
-          <p><strong>Datang ke sekretariat</strong> membawa fotokopi KTP, ijazah terakhir, dan pas foto 3×4.</p>
-        </div>
-        <div class="ppdb-step">
-          <div class="step-num">4</div>
-          <p><strong>Lakukan registrasi ulang</strong> dan mulai belajar pada jadwal yang telah ditentukan.</p>
-        </div>
-
-        <div class="info-penting">
-          <p class="t">Info Penting</p>
-          <p class="b">Pendaftaran dibuka sepanjang tahun. Hubungi kami jika ada pertanyaan.</p>
-        </div>
-      </div>
-
-      <div class="ppdb-form">
-        <h3>Formulir Pendaftaran</h3>
-        <div id="form-content">
-          <div style="position:absolute;left:-9999px;" aria-hidden="true">
-            <label>Jangan diisi <input type="text" id="website" tabindex="-1" autocomplete="off" /></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="jk">Jenis Kelamin</label>
+            <select id="jk" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-royal">
+              <option value="">Pilih...</option>
+              <option>Laki-laki</option>
+              <option>Perempuan</option>
+            </select>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Nama Lengkap *</label>
-              <input type="text" id="nama" placeholder="Nama sesuai KTP" />
-            </div>
-            <div class="form-group">
-              <label>Tanggal Lahir</label>
-              <input type="date" id="tgl_lahir" />
-            </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="pilihan_program">Program yang Dipilih *</label>
+            <select id="pilihan_program" required class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-royal">
+              <option value="">Pilih program...</option>
+              <option value="Paket A (Setara SD)">Paket A (Setara SD)</option>
+              <option value="Paket B (Setara SMP)">Paket B (Setara SMP)</option>
+              <option value="Paket C (Setara SMA)">Paket C (Setara SMA)</option>
+            </select>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Jenis Kelamin</label>
-              <select id="jk">
-                <option value="">Pilih...</option>
-                <option>Laki-laki</option>
-                <option>Perempuan</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Program yang Dipilih *</label>
-              <select id="pilihan_program">
-                <option value="">Pilih program...</option>
-                <option value="Paket A (Setara SD)">Paket A (Setara SD)</option>
-                <option value="Paket B (Setara SMP)">Paket B (Setara SMP)</option>
-                <option value="Paket C (Setara SMA)">Paket C (Setara SMA)</option>
-              </select>
-            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="wa">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="wa" required placeholder="contoh: 08123456789" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal" />
           </div>
-          <div class="form-group">
-            <label>Nomor WhatsApp Aktif *</label>
-            <input type="tel" id="wa" placeholder="contoh: 08123456789" />
-          </div>
-          <div class="form-group">
-            <label>Alamat Lengkap</label>
-            <textarea id="alamat" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan..."></textarea>
-          </div>
-          <div class="form-group">
-            <label>Pendidikan Terakhir</label>
-            <select id="pendidikan">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="pendidikan">Pendidikan Terakhir</label>
+            <select id="pendidikan" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-royal">
               <option value="">Pilih...</option>
               <option>Tidak sekolah</option>
               <option>SD / Tidak tamat SD</option>
@@ -932,156 +962,282 @@
               <option>SMA / Tidak tamat SMA</option>
             </select>
           </div>
-          <button class="form-submit" onclick="submitForm()">Kirim ke WhatsApp →</button>
         </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1" for="alamat">Alamat Lengkap</label>
+          <textarea id="alamat" rows="2" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan..." class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-royal resize-y"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Kirim ke WhatsApp &rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PENCARIAN -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 lightbox-backdrop flex items-start justify-center pt-16 sm:pt-24 p-4" onclick="if (event.target === this) closeSearchModal()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-5 relative">
+      <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+        <i data-lucide="search" class="w-5 h-5 text-brand-royal"></i>
+        <input id="searchInput" type="text" oninput="renderSearchResults()" placeholder="Cari program, berita, FAQ, atau info PKBM..." class="flex-1 text-sm text-slate-800 focus:outline-none" />
+        <button type="button" onclick="closeSearchModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500" aria-label="Tutup pencarian">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="searchResults" class="mt-3 max-h-72 overflow-y-auto space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL VISI & MISI (muncul saat klik Profil Sekolah / Visi & Misi) -->
+  <div id="visiMisiModal" class="hidden fixed inset-0 z-50 lightbox-backdrop flex items-center justify-center p-4" onclick="if (event.target === this) closeVisiMisiModal()">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full relative max-h-[90vh] flex flex-col p-6 sm:p-7">
+      <button type="button" onclick="closeVisiMisiModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition" aria-label="Tutup visi misi">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="mb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft text-brand-royal text-xs font-bold mb-2">
+          <i data-lucide="award" class="w-3.5 h-3.5 text-brand-orange"></i>
+          Profil Sekolah &bull; PKBM Tjiliwoeng
+        </div>
+        <h3 class="text-xl font-extrabold text-brand-navy">Visi &amp; Misi</h3>
+      </div>
+
+      <div class="flex items-center gap-2 mb-4">
+        <button type="button" id="tabVisi" onclick="switchVmTab('visi')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-royal text-white shadow-sm transition">Visi</button>
+        <button type="button" id="tabMisi" onclick="switchVmTab('misi')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-brand-soft transition">Misi</button>
+      </div>
+
+      <div class="overflow-y-auto pr-1 flex-1">
+        <ul id="panelVisi" class="space-y-2.5 text-xs sm:text-sm text-slate-600 list-disc pl-5 leading-relaxed">
+          <li>Meningkatkan kualitas pengembangan PKBM dalam melayani pendidikan sepanjang hayat melalui Pendidikan Non Formal.</li>
+          <li>Meningkatkan kualitas layanan Pendidikan Non Formal terhadap peserta didik agar mampu bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan ke jenjang pendidikan berikutnya.</li>
+          <li>Meningkatkan kualitas sarana prasarana dalam proses pembelajaran.</li>
+          <li>Meningkatkan kualitas SDM melalui Diklat, Workshop, Lokakarya, baik yang diselenggarakan oleh pemerintah maupun swasta.</li>
+          <li>Meningkatkan kualitas kompetensi peserta didik melalui layanan pendidikan non formal, mampu bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan pendidikan ke jenjang berikutnya.</li>
+          <li>Meningkatkan kesejahteraan SDM agar dalam proses pembelajaran dapat tercapai hasil yang optimal.</li>
+          <li>Melayani masyarakat yang memerlukan pendidikan sepanjang hayat melalui satuan pendidikan non formal PKBM Tjiliwoeng, Kecamatan Tebet, Kota Adm. Jakarta Selatan.</li>
+        </ul>
+        <ul id="panelMisi" class="hidden space-y-2.5 text-xs sm:text-sm text-slate-600 list-disc pl-5 leading-relaxed">
+          <li>Terpenuhinya kualitas PKBM dalam melayani pendidikan sepanjang hayat melalui pendidikan non formal.</li>
+          <li>Terpenuhinya kualitas kompetensi peserta didik melalui layanan pendidikan non formal, untuk bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan pendidikan ke jenjang berikutnya.</li>
+          <li>Terpenuhinya kualitas sarana dan prasarana dalam proses pembelajaran.</li>
+          <li>Terpenuhinya kualitas SDM melalui Diklat, Workshop, Lokakarya, baik yang diselenggarakan oleh pemerintah maupun swasta.</li>
+          <li>Terpenuhinya kualitas kompetensi peserta didik melalui layanan pendidikan non formal, mampu bersaing dalam memasuki dunia usaha, dunia industri, dan bekerja serta melanjutkan pendidikan ke jenjang berikutnya.</li>
+          <li>Terpenuhinya kesejahteraan SDM agar dalam proses pembelajaran dapat tercapai hasil yang optimal.</li>
+          <li>Terpenuhinya masyarakat yang memerlukan pendidikan sepanjang hayat melalui satuan pendidikan non formal PKBM Tjiliwoeng, Kecamatan Tebet, Kota Adm. Jakarta Selatan.</li>
+        </ul>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
+        <button type="button" onclick="closeVisiMisiModal(); openDaftarModal()" class="flex-1 bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold text-sm py-2.5 rounded-lg transition">Daftar Sekarang</button>
+        <button type="button" onclick="closeVisiMisiModal()" class="px-5 py-2.5 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">Tutup</button>
       </div>
     </div>
   </div>
-</section>
 
-<!-- KONTAK -->
-<section id="kontak">
-  <div class="section-inner">
-    <p class="section-label">Hubungi Kami</p>
-    <h2 class="section-title">Kontak & Lokasi</h2>
-    <p class="section-desc">Kami siap membantu Anda. Kunjungi kami langsung atau hubungi melalui saluran berikut.</p>
-
-    <div class="kontak-grid">
-      <div class="kontak-items">
-        <div class="kontak-item">
-          <div>
-            <h4>Alamat</h4>
-            <p>Jl. Manggarai Utara 2 No.15, RT.9/RW.1, Manggarai, Kec. Tebet, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12850</p>
-          </div>
-        </div>
-        <div class="kontak-item">
-          <div>
-            <h4>Telepon / WhatsApp</h4>
-            <p><a href="tel:+6282249001909">0822-4900-1909</a></p>
-          </div>
-        </div>
-        <div class="kontak-item">
-          <div>
-            <h4>Email</h4>
-            <p><a href="mailto:pkbmtjiliwoengs@gmail.com">pkbmtjiliwoengs@gmail.com</a></p>
-          </div>
-        </div>
-        <div class="kontak-item">
-          <div>
-            <h4>Jam Operasional</h4>
-            <p>Senin – Sabtu: 08.00 – 17.00<br>Minggu: Tutup</p>
-          </div>
-        </div>
-        <div class="kontak-item">
-          <div>
-            <h4>Media Sosial</h4>
-            <p><a href="https://www.instagram.com/homeschooling_tjiliwoeng/" target="_blank" rel="noopener">@homeschooling_tjiliwoeng</a> (Instagram)</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="kontak-map" style="padding:0;">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.39187746659!2d106.8558665!3d-6.211936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f50e649897b7%3A0x3edfa69e5d734434!2sHOMESCHOOLING%20PKBM%20TJILIWOENG!5e0!3m2!1sid!2sid!4v1778833854269!5m2!1sid!2sid"
-          width="100%" height="280" style="border:0; border-radius:20px;"
-          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
-    </div>
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-24 right-5 z-[60] hidden max-w-sm bg-brand-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i>
+    <span id="toastText"></span>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <h3>PKBM Tjiliwoeng</h3>
-        <p>Pendidikan kesetaraan Paket A, B, dan C di Tebet, Jakarta Selatan. Melayani masyarakat sejak 2007.</p>
-        <p class="footer-legal">NPSN P2966611 · Izin Operasional No. 4206/2013 · Akreditasi A</p>
-      </div>
-      <div>
-        <h4>Program</h4>
-        <ul>
-          <li><a href="#program">Paket A, B, C</a></li>
-          <li><a href="#galeri">Galeri Kegiatan</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Informasi</h4>
-        <ul>
-          <li><a href="#profil">Profil &amp; Legalitas</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#pendaftaran">Daftar Online</a></li>
-          <li><a href="#kontak">Kontak &amp; Lokasi</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Hubungi</h4>
-        <ul>
-          <li><a href="https://wa.me/6282249001909" target="_blank" rel="noopener">WhatsApp 0822-4900-1909</a></li>
-          <li><a href="mailto:pkbmtjiliwoengs@gmail.com">pkbmtjiliwoengs@gmail.com</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-social">
-      <span>Ikuti</span>
-      <a href="https://www.instagram.com/homeschooling_tjiliwoeng/" target="_blank" rel="noopener">Instagram</a>
-    </div>
-    <div class="footer-bottom">
-      <p>© <span id="tahunSekarang">2026</span> PKBM Tjiliwoeng. Hak cipta dilindungi.</p>
-    </div>
-  </div>
-</footer>
+  <script>
+    /* =========================
+       KONFIGURASI PKBM TJILIWOENG
+    ========================= */
+    const NOMOR_WA_PKBM = '6282249001909';
+    const URL_SHEET = 'https://script.google.com/macros/s/AKfycbwPwef83Zve9zuee__MxrLCPDFBQioinwswUvYYNj5GwgioJwTstVy4OEGwFI2c_KM/exec';
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="if (event.target === this) closeLightbox()">
-  <span class="close-lightbox" onclick="closeLightbox()">✕</span>
-  <img id="lightbox-img" src="" alt="">
-  <button class="lightbox-btn prev" onclick="changeSlide(-1)" aria-label="Foto sebelumnya">❮</button>
-  <button class="lightbox-btn next" onclick="changeSlide(1)" aria-label="Foto berikutnya">❯</button>
-  <div class="lightbox-counter" id="lightbox-counter"></div>
-</div>
+    const FAQS = [
+      { q: 'Apakah ijazah dari PKBM Tjiliwoeng diakui negara?', a: 'Ya. PKBM adalah satuan pendidikan nonformal yang diatur UU No. 20 Tahun 2003 tentang Sistem Pendidikan Nasional. Ijazah Paket A, B, dan C setara dengan SD, SMP, dan SMA dan diterbitkan melalui mekanisme resmi pendidikan kesetaraan.' },
+      { q: 'Bagaimana cara mengetahui biaya pendidikan?', a: 'Silakan hubungi PKBM Tjiliwoeng melalui WhatsApp di 0822-4900-1909 untuk memperoleh informasi biaya pendidikan.' },
+      { q: 'Apakah ada program beasiswa?', a: 'Ada. Hubungi kami lewat WhatsApp di 0822-4900-1909 untuk menanyakan syarat dan ketentuannya.' },
+      { q: 'Bagaimana cara mendaftar?', a: 'Isi formulir pendaftaran online di website ini. WhatsApp akan terbuka otomatis dengan data Anda. Setelah itu datang ke sekretariat untuk melengkapi berkas dan registrasi ulang.' },
+      { q: 'Dokumen apa yang harus dibawa?', a: 'Fotokopi KTP, ijazah terakhir, dan pas foto 3×4.' },
+      { q: 'Kapan pendaftaran dibuka?', a: 'Pendaftaran dibuka sepanjang tahun.' },
+      { q: 'Di mana lokasi dan jam operasional sekretariat?', a: 'Jl. Manggarai Utara 2 No.15, Manggarai, Tebet, Jakarta Selatan. Buka Senin sampai Sabtu pukul 08.00 sampai 17.00, hari Minggu tutup.' }
+    ];
 
-<script>
-/* =========================
-   FORM PENDAFTARAN
-========================= */
-const NOMOR_WA_PKBM = '6282249001909';
+    const GALLERIES = {
+      belajar: { label: 'Kegiatan Belajar', files: ['belajar1.jpeg', 'belajar2.jpeg', 'belajar3.jpeg'] },
+      keterampilan: { label: 'Keterampilan', files: ['kegiatan1.jpeg', 'kegiatan2.jpeg'] },
+      aktivitas: { label: 'Aktivitas', files: ['kegiatan3.jpeg', 'kegiatan4.jpeg', 'kegiatan5.jpeg'] },
+      wisuda: { label: 'Wisuda', files: ['graduation1.jpeg', 'graduation2.jpeg', 'graduation3.jpeg', 'graduation4.jpeg'] },
+      komputer: { label: 'Lab Komputer', files: ['lab-komputer.jpeg'] }
+    };
 
-/* Isi dengan URL Web App dari Google Apps Script (berakhiran /exec).
-   Kalau dikosongkan, formulir hanya ke WhatsApp dan pengumuman memakai DAFTAR_PENGUMUMAN. */
-const URL_SHEET = 'https://script.google.com/macros/s/AKfycbwEYlmgbce5OjLKIn_wAmSyNz_b5e1YzfqjCk4mT3vU0w15Er85klnOrw6Nv6Oo4G-FCg/exec';
+    const DAFTAR_PENGUMUMAN = [];
 
-function formatWA(n) {
-  n = n.replace(/\D/g, '');
-  if (n.startsWith('0')) n = '62' + n.slice(1);
-  return n;
-}
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
-function pilihProgram(nilai) {
-  document.getElementById('pilihan_program').value = nilai;
-}
+    // Otomatis mengubah link share Google Drive menjadi link gambar langsung
+    function normalizeImgUrl(url) {
+      const u = String(url || '').trim();
+      if (!u) return '';
+      const m1 = u.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (m1) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w1000`;
+      const m2 = u.match(/drive\.google\.com\/[?&]id=([^&]+)/);
+      if (m2) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w1000`;
+      return u;
+    }
 
-function submitForm() {
-  const nama = document.getElementById('nama').value.trim();
-  const tgl = document.getElementById('tgl_lahir').value;
-  const jk = document.getElementById('jk').value;
-  const program = document.getElementById('pilihan_program').value;
-  const wa = document.getElementById('wa').value.trim();
-  const alamat = document.getElementById('alamat').value;
-  const pendidikan = document.getElementById('pendidikan').value;
+    function badgeClassForKategori(kat) {
+      const k = String(kat || '').toLowerCase();
+      if (k.includes('ppdb') || k.includes('penting')) return 'bg-brand-orange text-white';
+      if (k.includes('kegiatan') || k.includes('prestasi')) return 'bg-emerald-600 text-white';
+      return 'bg-brand-royal text-white';
+    }
 
-  if (!nama || !program || !wa) {
-    alert('Mohon isi data wajib!');
-    return;
-  }
-  const waBersih = formatWA(wa);
-  if (!/^62\d{8,13}$/.test(waBersih)) {
-    alert('Nomor WhatsApp tidak valid. Contoh: 08123456789');
-    return;
-  }
+    /* =========================
+       TOAST
+    ========================= */
+    let toastTimer;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.className = `fixed bottom-24 right-5 z-[60] max-w-sm ${isError ? 'bg-rose-700' : 'bg-brand-navy'} text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5`;
+      el.classList.remove('hidden');
+      lucide.createIcons();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+    }
 
-  const pesan =
+    /* =========================
+       MOBILE MENU
+    ========================= */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('navToggle');
+      const hidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!hidden));
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('navToggle').setAttribute('aria-expanded', 'false');
+    }
+
+    /* =========================
+       VISI / MISI TABS
+    ========================= */
+    function openVisiMisiModal() {
+      switchVmTab('visi');
+      document.getElementById('visiMisiModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeVisiMisiModal() {
+      document.getElementById('visiMisiModal').classList.add('hidden');
+    }
+    function switchVmTab(which) {
+      const vBtn = document.getElementById('tabVisi');
+      const mBtn = document.getElementById('tabMisi');
+      const vPanel = document.getElementById('panelVisi');
+      const mPanel = document.getElementById('panelMisi');
+      if (which === 'visi') {
+        vBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-royal text-white shadow-sm transition';
+        mBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-soft transition';
+        vPanel.classList.remove('hidden');
+        mPanel.classList.add('hidden');
+      } else {
+        mBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-royal text-white shadow-sm transition';
+        vBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-brand-soft transition';
+        mPanel.classList.remove('hidden');
+        vPanel.classList.add('hidden');
+      }
+    }
+
+    /* =========================
+       PILIH PROGRAM & FORM WA
+    ========================= */
+    function openDaftarModal(nilai) {
+      if (nilai) {
+        document.getElementById('pilihan_program').value = nilai;
+      }
+      document.getElementById('daftarModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeDaftarModal() {
+      document.getElementById('daftarModal').classList.add('hidden');
+    }
+    function pilihProgram(nilai) {
+      openDaftarModal(nilai);
+    }
+
+    function openSearchModal() {
+      document.getElementById('searchModal').classList.remove('hidden');
+      const inp = document.getElementById('searchInput');
+      inp.value = '';
+      renderSearchResults();
+      setTimeout(() => inp.focus(), 50);
+      lucide.createIcons();
+    }
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+    function renderSearchResults() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const box = document.getElementById('searchResults');
+      const items = [
+        { type: 'Program', title: 'Paket A (Setara SD)', sub: 'Usia 15+ • Setara SD', action: () => { closeSearchModal(); openDaftarModal('Paket A (Setara SD)'); } },
+        { type: 'Program', title: 'Paket B (Setara SMP)', sub: 'Usia 18+ • Setara SMP', action: () => { closeSearchModal(); openDaftarModal('Paket B (Setara SMP)'); } },
+        { type: 'Program', title: 'Paket C (Setara SMA)', sub: 'Usia 21+ • Setara SMA', action: () => { closeSearchModal(); openDaftarModal('Paket C (Setara SMA)'); } },
+        ...activeBerita.map(b => ({ type: 'Berita', title: b.judul, sub: b.kategori, action: () => { closeSearchModal(); openNewsModal(b.id); } })),
+        ...FAQS.map(f => ({ type: 'FAQ', title: f.q, sub: f.a.slice(0, 70) + '...', action: () => { closeSearchModal(); document.getElementById('faq').scrollIntoView({ behavior: 'smooth' }); } })),
+        { type: 'Info', title: 'Profil & Legalitas PKBM Tjiliwoeng', sub: 'NPSN P2966611 • Akreditasi A', action: () => { closeSearchModal(); document.getElementById('profil').scrollIntoView({ behavior: 'smooth' }); } },
+        { type: 'Info', title: 'Kontak & Lokasi Tebet', sub: 'Jl. Manggarai Utara 2 No.15', action: () => { closeSearchModal(); document.getElementById('kontak').scrollIntoView({ behavior: 'smooth' }); } }
+      ];
+      const filtered = !q ? items.slice(0, 6) : items.filter(i => i.title.toLowerCase().includes(q) || i.sub.toLowerCase().includes(q) || i.type.toLowerCase().includes(q));
+      if (!filtered.length) {
+        box.innerHTML = `<div class="text-xs text-slate-500 text-center py-6">Tidak ditemukan hasil untuk "${esc(q)}".</div>`;
+        return;
+      }
+      box.innerHTML = '';
+      filtered.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-3 py-2.5 rounded-xl hover:bg-brand-soft transition flex items-center justify-between gap-3';
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-brand-navy truncate">${esc(item.title)}</div>
+            <div class="text-[11px] text-slate-500 truncate">${esc(item.sub)}</div>
+          </div>
+          <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${esc(item.type)}</span>
+        `;
+        btn.addEventListener('click', item.action);
+        box.appendChild(btn);
+      });
+    }
+
+    function formatWA(n) {
+      n = n.replace(/\D/g, '');
+      if (n.startsWith('0')) n = '62' + n.slice(1);
+      return n;
+    }
+
+    function handleSubmitForm(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const tgl = document.getElementById('tgl_lahir').value;
+      const jk = document.getElementById('jk').value;
+      const program = document.getElementById('pilihan_program').value;
+      const wa = document.getElementById('wa').value.trim();
+      const alamat = document.getElementById('alamat').value;
+      const pendidikan = document.getElementById('pendidikan').value;
+
+      if (!nama || !program || !wa) {
+        showToast('Mohon isi nama, program, dan nomor WhatsApp!', true);
+        return;
+      }
+      const waBersih = formatWA(wa);
+      if (!/^62\d{8,13}$/.test(waBersih)) {
+        showToast('Nomor WhatsApp tidak valid. Contoh: 08123456789', true);
+        return;
+      }
+
+      const pesan =
 `PENDAFTARAN PKBM
 
 Nama: ${nama}
@@ -1092,197 +1248,384 @@ WhatsApp: ${waBersih}
 Pendidikan Terakhir: ${pendidikan}
 Alamat: ${alamat}`;
 
-  const url = `https://wa.me/${NOMOR_WA_PKBM}?text=${encodeURIComponent(pesan)}`;
-  window.open(url, '_blank');
+      const url = `https://wa.me/${NOMOR_WA_PKBM}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
 
-  // simpan juga ke Google Sheet (tidak menghalangi WhatsApp kalau gagal)
-  if (URL_SHEET) {
-    const data = new URLSearchParams({
-      nama, tgl_lahir: tgl, jk, program, wa: waBersih, pendidikan, alamat,
-      website: document.getElementById('website').value
-    });
-    fetch(URL_SHEET, { method: 'POST', mode: 'no-cors', body: data, keepalive: true })
-      .catch(() => {});
-  }
+      if (URL_SHEET) {
+        const data = new URLSearchParams({
+          nama, tgl_lahir: tgl, jk, program, wa: waBersih, pendidikan, alamat,
+          website: document.getElementById('website').value
+        });
+        fetch(URL_SHEET, { method: 'POST', mode: 'no-cors', body: data, keepalive: true }).catch(() => {});
+      }
 
-  ['nama', 'tgl_lahir', 'jk', 'pilihan_program', 'wa', 'alamat', 'pendidikan']
-    .forEach(id => { document.getElementById(id).value = ''; });
+      e.target.reset();
+      closeDaftarModal();
+      showToast('Formulir berhasil dikirim ke WhatsApp!');
+    }
 
-  alert('Form berhasil dikirim!');
-}
-
-/* =========================
-   GALERI PER KEGIATAN
-========================= */
-const galleries = {
-  belajar: ["belajar1.jpeg", "belajar2.jpeg", "belajar3.jpeg"],
-  keterampilan: ["kegiatan1.jpeg", "kegiatan2.jpeg"],
-  aktivitas: ["kegiatan3.jpeg", "kegiatan4.jpeg", "kegiatan5.jpeg"],
-  wisuda: ["graduation1.jpeg", "graduation2.jpeg", "graduation3.jpeg", "graduation4.jpeg"],
-  komputer: ["lab-komputer.jpeg"]
-};
-
-let currentGallery = [];
-let currentIndex = 0;
-
-function showSlide() {
-  document.getElementById("lightbox-img").src = currentGallery[currentIndex];
-  document.getElementById("lightbox-counter").textContent =
-    (currentIndex + 1) + " / " + currentGallery.length;
-  const multi = currentGallery.length > 1;
-  document.querySelector('.lightbox-btn.prev').style.display = multi ? '' : 'none';
-  document.querySelector('.lightbox-btn.next').style.display = multi ? '' : 'none';
-}
-
-function openLightbox(galleryName, index) {
-  currentGallery = galleries[galleryName] || [];
-  if (currentGallery.length === 0) return;
-  currentIndex = index;
-  document.getElementById("lightbox").style.display = "flex";
-  showSlide();
-}
-
-function closeLightbox() {
-  document.getElementById("lightbox").style.display = "none";
-}
-
-function changeSlide(direction) {
-  if (currentGallery.length === 0) return;
-  currentIndex += direction;
-  if (currentIndex < 0) currentIndex = currentGallery.length - 1;
-  if (currentIndex >= currentGallery.length) currentIndex = 0;
-  showSlide();
-}
-
-document.addEventListener("keydown", function (e) {
-  if (document.getElementById("lightbox").style.display !== "flex") return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") changeSlide(-1);
-  if (e.key === "ArrowRight") changeSlide(1);
-});
-
-/* =========================
-   PENGUMUMAN
-========================= */
-// Untuk tambah pengumuman: tambah objek baru di dalam array ini, contoh:
-// { id: 1, judul: 'Judul', isi: 'Isi pengumuman...', kategori: 'Penting', tanggal: '28 Oktober 2026' }
-const DAFTAR_PENGUMUMAN = [];
-
-const esc = s => String(s ?? '').replace(/[&<>"']/g,
-  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function renderPengumuman(data) {
-  const list = document.getElementById('pengumuman-list');
-  if (!list) return;
-  const items = data || DAFTAR_PENGUMUMAN;
-  const sec = document.getElementById('pengumuman');
-  if (sec) { if (items && items.length) delete sec.dataset.kosong; else sec.dataset.kosong = '1'; }
-  if (!items || items.length === 0) {
-    list.innerHTML = '<div class="empty-state"><p>Belum ada pengumuman saat ini.</p></div>';
-    return;
-  }
-  list.innerHTML = items.slice().reverse().map(p => `
-    <div class="pengumuman-card ${p.kategori === 'Penting' ? 'penting' : ''}">
-      <div class="p-top">
-        <div class="p-title-wrap">
-          <span class="p-badge">${esc(p.kategori || 'Umum')}</span>
-          <span class="p-title">${esc(p.judul)}</span>
+    /* =========================
+       FAQ
+    ========================= */
+    function renderFaqs() {
+      const box = document.getElementById('faqList');
+      box.innerHTML = FAQS.map((f, i) => `
+        <div class="accordion-item ${i === 0 ? 'open' : ''} bg-white rounded-xl border border-slate-100 shadow-card overflow-hidden">
+          <button type="button" onclick="this.closest('.accordion-item').classList.toggle('open')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-bold text-xs sm:text-sm text-brand-navy hover:bg-slate-50/70 transition">
+            <span>${esc(f.q)}</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-4 h-4 text-brand-royal shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="px-4 pb-3.5 text-xs text-slate-600 leading-relaxed">${esc(f.a)}</p>
+          </div>
         </div>
-        <span class="p-date">${esc(p.tanggal || '')}</span>
-      </div>
-      <p class="p-body">${esc(p.isi)}</p>
-    </div>
-  `).join('');
-}
-/* ambil pengumuman dari Google Sheet kalau URL_SHEET diisi */
-async function muatPengumuman() {
-  if (!URL_SHEET) { renderPengumuman(); return; }
-  const list = document.getElementById('pengumuman-list');
-  list.innerHTML = '<div class="empty-state"><p>Memuat pengumuman...</p></div>';
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 8000);
-    const res = await fetch(URL_SHEET + '?aksi=pengumuman', { signal: ctrl.signal });
-    clearTimeout(t);
-    const json = await res.json();
-    renderPengumuman(Array.isArray(json.data) ? json.data : []);
-  } catch (e) {
-    renderPengumuman(); // cadangan: array lokal
-  }
-}
-muatPengumuman();
+      `).join('');
+    }
 
-/* tampilan per halaman: klik menu hanya menampilkan bagian itu */
-const VIEWS = {
-  beranda: ['beranda', 'pengumuman', 'ringkasan'], profil: ['profil'], program: ['program'],
-  faq: ['faq'], galeri: ['galeri'],
-  pendaftaran: ['pendaftaran'], kontak: ['kontak']
-};
-const JUDUL = {
-  beranda: 'PKBM Tjiliwoeng | Paket A, B, C di Tebet, Jakarta Selatan', profil: 'Profil', program: 'Program',
-  faq: 'FAQ', galeri: 'Galeri', pendaftaran: 'Pendaftaran', kontak: 'Kontak'
-};
-function tampil() {
-  let h = decodeURIComponent(location.hash.replace('#', '')) || 'beranda';
-  let target = null;
-  if (h === 'pengumuman') { target = 'pengumuman'; h = 'beranda'; }
-  if (!VIEWS[h]) h = 'beranda';
-  const semua = [...new Set(Object.values(VIEWS).flat())];
-  semua.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = VIEWS[h].includes(id) ? '' : 'none';
-  });
-  document.querySelectorAll('.nav-links a').forEach(a =>
-    a.classList.toggle('active', a.getAttribute('href') === '#' + h && !a.classList.contains('nav-cta')));
-  document.title = h === 'beranda' ? JUDUL.beranda : JUDUL[h] + ' | PKBM Tjiliwoeng';
-  const t = target && document.getElementById(target);
-  if (t && t.style.display !== 'none') t.scrollIntoView(); else window.scrollTo({ top: 0, behavior: 'instant' });
-}
-window.addEventListener('hashchange', tampil);
+    /* =========================
+       LIGHTBOX GALERI
+    ========================= */
+    let currentGallery = [];
+    let currentLabel = '';
+    let currentIndex = 0;
 
-/* menu hamburger */
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', open);
-  navToggle.textContent = open ? '✕' : '☰';
-});
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  navToggle.textContent = '☰';
-}));
+    function showSlide() {
+      const img = document.getElementById('lightbox-img');
+      img.src = currentGallery[currentIndex];
+      img.alt = `${currentLabel} (${currentIndex + 1})`;
+      document.getElementById('lightbox-caption').textContent = currentLabel;
+      document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${currentGallery.length}`;
+      const multi = currentGallery.length > 1;
+      document.getElementById('lbPrev').style.display = multi ? 'flex' : 'none';
+      document.getElementById('lbNext').style.display = multi ? 'flex' : 'none';
+    }
 
-/* parallax hero */
-(function () {
-  const hero = document.getElementById('beranda');
-  if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let ticking = false;
-  function update() {
-    const y = window.scrollY;
-    if (y < hero.offsetHeight + 100) hero.style.setProperty('--py', y);
-    ticking = false;
-  }
-  window.addEventListener('scroll', () => {
-    if (!ticking) { requestAnimationFrame(update); ticking = true; }
-  }, { passive: true });
-})();
+    function openLightbox(name, index) {
+      const g = GALLERIES[name];
+      if (!g || !g.files.length) return;
+      currentGallery = g.files;
+      currentLabel = g.label;
+      currentIndex = index || 0;
+      document.getElementById('lightbox').classList.remove('hidden');
+      showSlide();
+      lucide.createIcons();
+    }
 
-/* tahun otomatis */
-document.getElementById('tahunPengalaman').textContent = new Date().getFullYear() - 2007;
-document.getElementById('tahunSekarang').textContent = new Date().getFullYear();
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
 
-/* swipe lightbox */
-let touchX = null;
-const lb = document.getElementById('lightbox');
-lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-lb.addEventListener('touchend', e => {
-  if (touchX === null) return;
-  const dx = e.changedTouches[0].clientX - touchX;
-  if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
-  touchX = null;
-});
-tampil();
-</script>
+    function changeSlide(dir) {
+      if (!currentGallery.length) return;
+      currentIndex = (currentIndex + dir + currentGallery.length) % currentGallery.length;
+      showSlide();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeNewsModal(); closeDaftarModal(); closeSearchModal(); closeVisiMisiModal(); }
+      if (document.getElementById('lightbox').classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'ArrowRight') changeSlide(1);
+    });
+
+    let touchX = null;
+    const lb = document.getElementById('lightbox');
+    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+      touchX = null;
+    });
+
+    /* =========================
+       BERITA SEKOLAH
+    ========================= */
+    const BERITA_PKBM = [
+      {
+        id: 'b1',
+        kategori: 'Info PPDB',
+        badgeClass: 'bg-brand-orange text-white',
+        judul: 'Pendaftaran Peserta Didik Baru Dibuka Sepanjang Tahun',
+        tanggal: 'Info Resmi',
+        img: 'graduation1.jpeg',
+        ringkas: 'PKBM Tjiliwoeng membuka pendaftaran Paket A, B, dan C sepanjang tahun bagi masyarakat Tebet dan sekitarnya.',
+        isi: 'PKBM Tjiliwoeng membuka pendaftaran peserta didik baru sepanjang tahun untuk program pendidikan kesetaraan Paket A (setara SD), Paket B (setara SMP), dan Paket C (setara SMA). Calon peserta dapat mengisi formulir online di website ini lalu datang ke sekretariat membawa fotokopi KTP, ijazah terakhir, dan pas foto 3×4. Informasi biaya dan beasiswa tersedia melalui WhatsApp 0822-4900-1909.'
+      },
+      {
+        id: 'b2',
+        kategori: 'Fasilitas',
+        badgeClass: 'bg-brand-royal text-white',
+        judul: 'Pemanfaatan Lab Komputer untuk Belajar & Asesmen',
+        tanggal: 'Fasilitas PKBM',
+        img: 'lab-komputer.jpeg',
+        ringkas: 'Tersedia fasilitas komputer yang mendukung pembelajaran literasi digital dan pelaksanaan asesmen peserta didik.',
+        isi: 'Untuk meningkatkan kualitas sarana dan prasarana pembelajaran, PKBM Tjiliwoeng menyediakan fasilitas laboratorium komputer. Fasilitas ini membantu peserta didik Paket A, B, dan C membiasakan diri menggunakan perangkat digital dalam kegiatan belajar sehari-hari maupun pelaksanaan evaluasi.'
+      },
+      {
+        id: 'b3',
+        kategori: 'Kegiatan',
+        badgeClass: 'bg-emerald-600 text-white',
+        judul: 'Suasana Belajar & Keterampilan Warga Belajar',
+        tanggal: 'Dokumentasi',
+        img: 'belajar1.jpeg',
+        ringkas: 'Beragam kegiatan belajar mengajar dan pelatihan keterampilan untuk mendukung kesiapan kerja dan studi lanjut.',
+        isi: 'PKBM Tjiliwoeng melayani pendidikan sepanjang hayat melalui pendidikan nonformal yang ramah bagi semua usia. Selain pembelajaran akademik sesuai jenjang kesetaraan, peserta didik juga mengikuti berbagai aktivitas dan pengembangan keterampilan agar siap bersaing di dunia kerja maupun melanjutkan ke jenjang pendidikan berikutnya.'
+      }
+    ];
+
+    /* =========================
+       SOROTAN PKBM (SLIDER KIRI)
+    ========================= */
+    const HIGHLIGHTS = [
+      {
+        quote: 'Kami berkomitmen memberikan layanan pendidikan yang setara dan berkualitas bagi seluruh lapisan masyarakat, tanpa memandang usia dan latar belakang.',
+        name: 'PKBM Tjiliwoeng',
+        role: 'Terakreditasi A • Sejak 2007',
+        initial: 'T',
+        color: 'bg-brand-royal'
+      },
+      {
+        quote: 'Ijazah Paket A, B, dan C diakui negara setara SD, SMP, dan SMA untuk bekerja maupun melanjutkan ke jenjang perguruan tinggi.',
+        name: 'Pendidikan Resmi',
+        role: 'NPSN P2966611 • Tebet',
+        initial: 'P',
+        color: 'bg-brand-orange'
+      },
+      {
+        quote: 'Pendaftaran dibuka sepanjang tahun dengan dukungan laboratorium komputer serta informasi program beasiswa bagi warga belajar.',
+        name: 'Akses Terbuka',
+        role: 'Info WA: 0822-4900-1909',
+        initial: 'A',
+        color: 'bg-emerald-600'
+      }
+    ];
+    let activeHighlights = HIGHLIGHTS.slice();
+    let activeBerita = BERITA_PKBM.slice();
+    let currentHighlight = 0;
+
+    function renderHighlight() {
+      if (!activeHighlights.length) return;
+      if (currentHighlight >= activeHighlights.length) currentHighlight = 0;
+      const h = activeHighlights[currentHighlight];
+      const qEl = document.getElementById('highlightQuote');
+      if (!qEl) return;
+      qEl.textContent = `"${h.quote || ''}"`;
+      document.getElementById('highlightName').textContent = h.name || '';
+      document.getElementById('highlightRole').textContent = h.role || '';
+      const av = document.getElementById('highlightAvatar');
+      const initial = (h.initial || (h.name || 'P').charAt(0)).toUpperCase();
+      const fotoUrl = normalizeImgUrl(h.foto || h.img || '');
+      if (fotoUrl) {
+        av.innerHTML = `<img src="${esc(fotoUrl)}" alt="${esc(h.name)}" referrerpolicy="no-referrer" class="w-full h-full object-cover rounded-full" onerror="this.parentElement.textContent='${esc(initial)}';" />`;
+        av.className = 'w-10 h-10 rounded-full overflow-hidden shrink-0 bg-brand-royal text-white font-bold text-sm flex items-center justify-center';
+      } else {
+        av.textContent = initial;
+        av.className = `w-10 h-10 rounded-full ${h.color || 'bg-brand-royal'} text-white font-bold text-sm flex items-center justify-center shrink-0`;
+      }
+      const dots = document.getElementById('highlightDots');
+      dots.innerHTML = activeHighlights.map((_, idx) => `
+        <button type="button" onclick="setHighlight(${idx})" class="h-2 rounded-full transition-all ${idx === currentHighlight ? 'w-5 bg-brand-royal' : 'w-2 bg-slate-200'}" aria-label="Testimoni ${idx + 1}"></button>
+      `).join('');
+    }
+    function changeHighlight(step) {
+      if (!activeHighlights.length) return;
+      currentHighlight = (currentHighlight + step + activeHighlights.length) % activeHighlights.length;
+      renderHighlight();
+    }
+    function setHighlight(idx) {
+      currentHighlight = idx;
+      renderHighlight();
+    }
+
+    function renderBerita() {
+      const grid = document.getElementById('newsGrid');
+      if (!grid) return;
+      grid.innerHTML = activeBerita.map((b, idx) => {
+        const id = b.id || ('sheet-b-' + idx);
+        const imgUrl = normalizeImgUrl(b.img);
+        const badge = b.badgeClass || badgeClassForKategori(b.kategori);
+        return `
+        <article onclick="openNewsModal('${esc(id)}')" class="cursor-pointer bg-white rounded-2xl border border-slate-100 shadow-card hover:shadow-float hover:-translate-y-0.5 transition overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] img-fallback-box overflow-hidden">
+            ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(b.judul)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />` : ''}
+            <div style="display:${imgUrl ? 'none' : 'flex'}" class="w-full h-full items-center justify-center text-brand-royal/35">
+              <i data-lucide="newspaper" class="w-8 h-8"></i>
+            </div>
+            <span class="absolute bottom-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded shadow-sm ${badge}">${esc(b.kategori || 'Info')}</span>
+          </div>
+          <div class="p-3.5 flex flex-col flex-1">
+            <h3 class="font-bold text-brand-navy text-xs leading-snug line-clamp-2 mb-2">${esc(b.judul)}</h3>
+            <div class="mt-auto text-[10px] text-slate-400 font-medium">${esc(b.tanggal || '')}</div>
+          </div>
+        </article>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openNewsModal(id) {
+      const b = activeBerita.find((x, idx) => (x.id || ('sheet-b-' + idx)) === id);
+      if (!b) return;
+      const imgUrl = normalizeImgUrl(b.img);
+      const badge = b.badgeClass || badgeClassForKategori(b.kategori);
+      document.getElementById('newsModalBody').innerHTML = `
+        <div class="relative aspect-[16/9] img-fallback-box overflow-hidden">
+          ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(b.judul)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.style.display='none';" />` : ''}
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${badge}">${esc(b.kategori || 'Info')}</span>
+            <span class="text-xs text-slate-400">${esc(b.tanggal || '')}</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-brand-navy leading-snug">${esc(b.judul)}</h3>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">${esc(b.isi)}</p>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+            <button type="button" onclick="closeNewsModal()" class="px-5 py-2.5 rounded-lg bg-brand-royal hover:bg-brand-navy text-white text-sm font-semibold transition">Tutup</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('newsModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeNewsModal() {
+      document.getElementById('newsModal').classList.add('hidden');
+    }
+
+    /* =========================
+       PENGUMUMAN (GOOGLE SHEET)
+    ========================= */
+    function renderPengumuman(data) {
+      const list = document.getElementById('pengumuman-list');
+      const wrap = document.getElementById('pengumuman');
+      const items = data || DAFTAR_PENGUMUMAN;
+      if (!items || !items.length) {
+        if (wrap) wrap.style.display = 'none';
+        return;
+      }
+      if (wrap) wrap.style.display = 'block';
+      list.innerHTML = items.slice().reverse().map(p => `
+        <article class="bg-slate-50 rounded-xl p-5 border border-slate-200 shadow-sm border-l-4 ${p.kategori === 'Penting' ? 'border-l-brand-orange' : 'border-l-brand-royal'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${p.kategori === 'Penting' ? 'bg-amber-100 text-amber-800' : 'bg-brand-soft text-brand-royal'}">${esc(p.kategori || 'Umum')}</span>
+              <h3 class="font-bold text-brand-navy text-sm sm:text-base">${esc(p.judul)}</h3>
+            </div>
+            <span class="text-xs text-slate-400">${esc(p.tanggal || '')}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${esc(p.isi)}</p>
+        </article>
+      `).join('');
+    }
+
+    async function fetchSheetData(aksi) {
+      if (!URL_SHEET) return null;
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 8000);
+        const res = await fetch(`${URL_SHEET}?aksi=${encodeURIComponent(aksi)}`, { signal: ctrl.signal });
+        clearTimeout(t);
+        const json = await res.json();
+        return Array.isArray(json.data) ? json.data : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function muatPengumuman() {
+      const data = await fetchSheetData('pengumuman');
+      renderPengumuman(data || undefined);
+    }
+
+    async function muatBerita() {
+      const data = await fetchSheetData('berita');
+      if (data && data.length) {
+        activeBerita = data.slice().reverse().map((b, i) => ({
+          id: b.id || ('sheet-b-' + i),
+          kategori: b.kategori || 'Info',
+          judul: b.judul || '',
+          tanggal: b.tanggal || '',
+          img: b.img || '',
+          ringkas: b.ringkas || b.isi || '',
+          isi: b.isi || b.ringkas || ''
+        }));
+        renderBerita();
+      }
+    }
+
+    async function muatTestimoni() {
+      const data = await fetchSheetData('testimoni');
+      if (data && data.length) {
+        const colors = ['bg-brand-royal', 'bg-brand-orange', 'bg-emerald-600', 'bg-indigo-600'];
+        activeHighlights = data.map((t, i) => ({
+          quote: t.quote || t.isi || '',
+          name: t.name || t.nama || '',
+          role: t.role || t.keterangan || '',
+          initial: t.initial || (t.name || t.nama || 'P').charAt(0),
+          foto: t.foto || t.img || '',
+          color: t.color || colors[i % colors.length]
+        }));
+        currentHighlight = 0;
+        renderHighlight();
+      }
+    }
+
+    /* =========================
+       INIT
+    ========================= */
+    function initAnimations() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reveals = document.querySelectorAll('.reveal');
+      if (reduced || !('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, o) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            o.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => obs.observe(el));
+
+      // Animated count-up for stats
+      const counters = document.querySelectorAll('.count-up');
+      const cObs = new IntersectionObserver((entries, o) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10) || 0;
+          const start = performance.now();
+          const dur = 1100;
+          function tick(now) {
+            const p = Math.min((now - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(eased * target);
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          o.unobserve(el);
+        });
+      }, { threshold: 0.3 });
+      counters.forEach(c => cObs.observe(c));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFaqs();
+      renderBerita();
+      renderHighlight();
+      muatPengumuman();
+      muatBerita();
+      muatTestimoni();
+      const yr = new Date().getFullYear();
+      document.getElementById('tahunPengalaman').textContent = yr - 2007;
+      document.getElementById('tahunSekarang').textContent = yr;
+      initAnimations();
+      lucide.createIcons();
+    });
+  </script>
 </body>
 </html>
